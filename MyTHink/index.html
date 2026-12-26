@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>MyTHink · 让公式跟上你的思路</title>
+  <meta name="description" content="在 MyTHink 里拖动符号写公式、逐步回看推导、用自己的笔记出题。在线试试八点吸附，下载适用于 Apple Silicon Mac 的数学笔记应用。">
+  <meta name="theme-color" content="#f6faf8">
+  <meta property="og:title" content="MyTHink · 让公式跟上你的思路">
+  <meta property="og:description" content="一款能拖动公式的数学笔记。试试八点吸附，看看一行公式怎样变成一道练习。">
+  <link rel="canonical" href="https://huashangliusu.github.io/MyTHink/">
+  <meta property="og:url" content="https://huashangliusu.github.io/MyTHink/">
+  <meta property="og:site_name" content="MyTHink">
+  <meta property="og:image" content="https://huashangliusu.github.io/MyTHink/assets/preview.png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="MyTHink 数学笔记与公式工作台，正在把数字 2 拖到 x 的右上吸附点。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="assets/mythink.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/mythink.png">
+  <link rel="stylesheet" href="assets/math/katex.css">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="assets/equations.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#overview" aria-label="MyTHink 首页"><img width="48" height="48" src="assets/mythink.svg" alt="">MyTHink</a>
+    <nav aria-label="主导航" id="nav">
+      <a href="#overview" aria-current="location">产品概览</a>
+      <a href="#features">特色功能</a>
+      <a href="#example">示例笔记</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="end">
+      <button type="button" data-download class="button small" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true" focusable="false"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>下载体验</button>
+      <button type="button" class="icon burger" aria-expanded="false" aria-label="展开导航" aria-controls="nav"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true" focusable="false"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section id="overview" class="hero" aria-labelledby="headline">
+  <div class="hero-art" aria-hidden="true"><canvas class="wave"></canvas><div class="meshprint"></div></div>
+  <div class="wrap hero-inner">
+    <div class="lead">
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" stroke-width="1.35" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><g fill="#f3fcf8"><circle cx="3" cy="3" r="1.9"/><circle cx="12" cy="3" r="1.9"/><circle cx="21" cy="3" r="1.9"/><circle cx="21" cy="12" r="1.9"/><circle cx="21" cy="21" r="1.9"/><circle cx="12" cy="21" r="1.9"/><circle cx="3" cy="21" r="1.9"/><circle cx="3" cy="12" r="1.9"/></g>
+          <path stroke-linecap="round" stroke-width="1.8" d="M8 9q1.8-1.8 3.2 1l1.9 4q1.3 2.5 3.1.7M8 15c3 1.6 5-7.4 8-6.3"/>
+        </svg>
+        结构感知数学笔记
+      </div>
+      <h1 id="headline">让公式跟上<br><em>你的思路<svg aria-hidden="true" viewBox="0 0 328 22" preserveAspectRatio="none"><path d="M4 18Q93 -4 205 3Q279 5 322 14Q329 16 325 18C209 5 100 12 8 22Q1 22 4 18Z"/><path d="M48 19Q180 4 290 17" fill="none" stroke="currentColor" opacity=".69" stroke-width="2"/></svg></em>。</h1>
+      <p class="intro">在 MyTHink，拖动符号就能写出复杂公式。<br class="desktop-br">记录每一步推导，再用自己的笔记出题。</p>
+      <div class="actions">
+        <button type="button" class="button primary" data-download aria-haspopup="dialog">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17.32.75c.15 1.4-.43 2.78-1.21 3.7-.87 1-2.22 1.76-3.53 1.65-.17-1.36.49-2.75 1.27-3.6.83-.92 2.31-1.7 3.47-1.75Zm3.77 16.74c-.5 1.22-.77 1.77-1.4 2.72-.91 1.43-2.21 3.2-3.82 3.22-1.43.03-1.8-.92-3.76-.9-1.96.02-2.36.92-3.8.9-1.61-.02-2.83-1.59-3.76-3.01C1.92 16.38 1.61 11.6 3.24 9.06c1.15-1.81 2.99-2.87 4.71-2.87 1.74 0 2.81.95 4.27.95 1.41 0 2.3-.95 4.26-.95 1.53 0 3.15.83 4.31 2.26-3.78 2.17-3.16 7.55.3 9.04Z"/></svg>
+          下载 Mac 版
+        </button>
+        <button type="button" class="button secondary" data-watch aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-play" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path><circle cx="12" cy="12" r="10"></circle></svg>观看演示</button>
+      </div>
+      <p class="platform">适用于 Apple Silicon 芯片的 Mac</p>
+    </div>
+    <div class="hero-visual">
+      <div id="play-home">
+        <section class="workbench" aria-label="八点吸附互动示例">
+          <div class="chrome">
+            <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h2>公式工作台</h2>
+            <button type="button" class="icon expand" title="放大体验" aria-label="放大体验" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 lucide-maximize-2" aria-hidden="true" focusable="false"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minimize2 lucide-minimize-2" aria-hidden="true" focusable="false"><path d="m14 10 7-7"></path><path d="M20 10h-6V4"></path><path d="m3 21 7-7"></path><path d="M4 14h6v6"></path></svg></button>
+          </div>
+          <div class="paper">
+            <div class="canvas-area">
+              <div class="equation" aria-label="从零到一，对 x 积分">
+                <div class="flank first" aria-hidden="true"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.476em;vertical-align:-0.9119em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.564em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+                <div class="target" role="group" aria-label="八个吸附点。用方向键选点，按回车确认">
+                  <span aria-hidden="true" class="base-x"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span></span>
+                  <button type="button" class="port index" data-port="0" style="--x:-1;--y:-1" aria-label="左上，根指数" tabindex="-1"><span></span></button>
+<button type="button" class="port numerator" data-port="1" style="--x:0;--y:-1" aria-label="正上，分子" tabindex="-1"><span></span></button>
+<button type="button" class="port sup" data-port="2" style="--x:1;--y:-1" aria-label="右上，上标" tabindex="0"><span></span></button>
+<button type="button" class="port before" data-port="3" style="--x:-1;--y:0" aria-label="左侧，左侧" tabindex="-1"><span></span></button>
+<button type="button" class="port after" data-port="4" style="--x:1;--y:0" aria-label="右侧，右侧" tabindex="-1"><span></span></button>
+<button type="button" class="port logBase" data-port="5" style="--x:-1;--y:1" aria-label="左下，对数底" tabindex="-1"><span></span></button>
+<button type="button" class="port denominator" data-port="6" style="--x:0;--y:1" aria-label="正下，分母" tabindex="-1"><span></span></button>
+<button type="button" class="port sub" data-port="7" style="--x:1;--y:1" aria-label="右下，下标" tabindex="-1"><span></span></button>
+                  <div class="hint-token" aria-hidden="true"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span></div>
+                </div>
+                <div class="flank last" aria-hidden="true"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathrm">d</span><span class="mord mathnormal">x</span></span></span></span></span></div>
+              </div>
+              <div class="calling" aria-hidden="true">
+                <svg class="cursor" viewBox="0 0 40 43" fill="none"><path d="M3 4Q2 1 5 2L36 18Q39 20 35 21L22 24L16 38Q14 41 13 37Z" fill="#087d67" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/></svg>
+                <span class="pointer-label">上标</span>
+              </div>
+              <div class="mini-preview" aria-hidden="true"></div>
+              <button type="button" class="composed" hidden aria-label="重新选择吸附点"></button>
+              <span class="result-tag" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg><span></span></span>
+            </div>
+            <div class="dock-layer">
+              <div class="dock" role="group" aria-label="选择或拖动一个符号">
+                <button class="symbol" type="button" aria-pressed="true" aria-label="选择符号 2" data-symbol="0"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span></button>
+<button class="symbol" type="button" aria-pressed="false" aria-label="选择符号 n" data-symbol="1"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span></button>
+<button class="symbol" type="button" aria-pressed="false" aria-label="选择符号 3" data-symbol="2"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span></button>
+<button class="symbol" type="button" aria-pressed="false" aria-label="选择符号 π" data-symbol="3"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span></span></button>
+<button class="symbol" type="button" aria-pressed="false" aria-label="选择符号 α" data-symbol="4"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></span></button>
+<button class="symbol" type="button" aria-pressed="false" aria-label="选择符号 y" data-symbol="5"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span></button>
+                <span class="separator"></span>
+                <button class="icon reset" type="button" title="重置示例" aria-label="重置示例"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+              </div>
+            </div>
+            <svg class="flight" aria-hidden="true"><path fill="none" stroke-dasharray="4 6" stroke-linecap="round"/></svg>
+            <span class="ghost" aria-hidden="true"></span>
+          </div>
+          <div class="bench-foot">
+            <span class="live-dot" aria-hidden="true"></span><strong>八点吸附</strong>
+            <span class="foot-hint">拖动符号，或轻点任一吸附点</span>
+            <button type="button" class="inline-action retry" hidden>再试一次 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+          </div>
+          <span id="bench-status" class="sr" aria-live="polite" aria-atomic="true"></span>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features" aria-labelledby="features-title">
+  <h2 id="features-title" class="sr">特色功能</h2>
+  <div class="wrap">
+    <div class="feature-nav" role="tablist" aria-label="查看特色功能">
+      <button id="tab-0" role="tab" aria-selected="true" aria-controls="feature">
+        <span class="badge"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg></span><span><b>推导回放</b><small>逐行回看解题过程</small></span>
+      </button>
+      <button id="tab-1" role="tab" aria-selected="false" aria-controls="feature" tabindex="-1">
+        <span class="badge"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid2x2 lucide-grid-2x2" aria-hidden="true" focusable="false"><path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg></span><span><b>矩阵互转</b><small>从表格生成矩阵</small></span>
+      </button>
+      <button id="tab-2" role="tab" aria-selected="false" aria-controls="feature" tabindex="-1">
+        <span class="badge"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-dashed-mouse-pointer" aria-hidden="true" focusable="false"><path d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z"></path><path d="M5 3a2 2 0 0 0-2 2"></path><path d="M19 3a2 2 0 0 1 2 2"></path><path d="M5 21a2 2 0 0 1-2-2"></path><path d="M9 3h1"></path><path d="M9 21h2"></path><path d="M14 3h1"></path><path d="M3 9v1"></path><path d="M21 9v2"></path><path d="M3 14v1"></path></svg></span><span><b>挖空自测</b><small>把公式变成练习</small></span>
+      </button>
+      <button id="tab-3" role="tab" aria-selected="false" aria-controls="feature" tabindex="-1">
+        <span class="badge"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-check2 lucide-calendar-check-2" aria-hidden="true" focusable="false"><path d="M 19 3 L 5 3"></path><path d="M 21 13 L 21 5"></path><path d="M 21 5 A2 2 0 0 0 19 3"></path><path d="M 3 19 A2 2 0 0 0 5 21"></path><path d="M 3 5 L 3 19"></path><path d="M 5 3 A2 2 0 0 0 3 5"></path><path d="m16 19 2 2 4-4"></path><path d="M16 2v3"></path><path d="M3 9h18"></path><path d="M5 21 L12.5 21"></path><path d="M8 2v3"></path></svg></span><span><b>复习日程</b><small>从日历回到原题</small></span>
+      </button>
+    </div>
+    <article class="feature-panel" id="feature" role="tabpanel" tabindex="0" aria-labelledby="tab-0">
+      <div class="feature-text">
+        <div class="chapter"><i></i><span id="chapter-name">推导回放</span></div>
+        <h3 id="chapter-title">卡在哪一步，<br>就从哪一步重来。</h3>
+        <p id="chapter-desc">用方向键逐行回看等式，给每一步写下理由。想到另一种解法？直接从这一步接着推，保留原来的思路。</p>
+        <div class="pager">
+          <button type="button" class="round icon" data-prev aria-label="上一项功能"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button>
+          <span id="ordinal">01 / 04</span>
+          <button type="button" class="round icon" data-next aria-label="下一项功能"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        </div>
+      </div>
+      <button class="screenshot" type="button" data-zoom aria-label="放大查看功能截图" aria-haspopup="dialog">
+        <img src="assets/shots/derive.png" width="1160" height="774" alt="推导回放中逐步展开平方差公式" loading="lazy">
+        <span class="magnify"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-in" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span>
+      </button>
+      <div class="sr" id="panel-status" aria-live="polite"></div>
+    </article>
+  </div>
+</section>
+
+<section class="example" id="example" aria-labelledby="lesson">
+  <div class="wrap lesson">
+    <div class="lesson-info">
+      <div class="chapter"><i></i>示例笔记</div>
+      <h2 id="lesson">二阶矩阵求逆</h2>
+      <p>先算行列式，再交换主对角线上的两个元素。剩下两个元素变号，最后除以行列式。</p>
+      <p class="challenge">填上四个数，核对结果。也可以直接揭开答案。</p>
+      <div class="samples" aria-label="下载示例文件">
+        <a href="downloads/matrix-inverse.md" download="二阶矩阵求逆.md"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> 笔记<span>MD</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line" aria-hidden="true" focusable="false"><path d="M12 17V3"></path><path d="m6 11 6 6 6-6"></path><path d="M19 21H5"></path></svg></a>
+        <a href="downloads/matrix-notes.pdf" download="二阶矩阵求逆-讲义.pdf"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true" focusable="false"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg> 讲义<span>PDF</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line" aria-hidden="true" focusable="false"><path d="M12 17V3"></path><path d="m6 11 6 6 6-6"></path><path d="M19 21H5"></path></svg></a>
+        <a href="downloads/matrix-quiz.pdf" download="二阶矩阵求逆-自测卷.pdf"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-line" aria-hidden="true" focusable="false"><path d="M13 21h8"></path><path d="m15 5 4 4"></path><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg> 自测卷<span>PDF</span> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line" aria-hidden="true" focusable="false"><path d="M12 17V3"></path><path d="m6 11 6 6 6-6"></path><path d="M19 21H5"></path></svg></a>
+      </div>
+    </div>
+    <div class="exercise">
+      <div class="noteline"><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-notebook-pen" aria-hidden="true" focusable="false"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg> 线性代数</span><span>随堂练习</span></div>
+      <p>已知矩阵 <i>B</i>，求它的逆矩阵。</p>
+      <div class="quiz" role="group" aria-label="B 的两行分别是 2、1 和 1、3，行列式等于 5。求 B 的逆矩阵。">
+        <div><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span></span></span></div>
+        <div><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mop">det</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span></div>
+        <div class="answer" id="answer"><div><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+          <div class="hidden-matrix" role="group" aria-label="填写括号中的四个整数">
+            <input type="text" maxlength="4" autocomplete="off" spellcheck="false" aria-label="第一行第一列" placeholder="?" enterkeyhint="next">
+            <input type="text" maxlength="4" autocomplete="off" spellcheck="false" aria-label="第一行第二列" placeholder="?" enterkeyhint="next">
+            <input type="text" maxlength="4" autocomplete="off" spellcheck="false" aria-label="第二行第一列" placeholder="?" enterkeyhint="next">
+            <input type="text" maxlength="4" autocomplete="off" spellcheck="false" aria-label="第二行第二列" placeholder="?" enterkeyhint="done">
+          </div>
+          <div class="filled-matrix" hidden><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord">1</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span></span></span></div>
+        </div>
+      </div>
+      <div class="feedback" role="status" id="quiz-status">填满四格后自动核对</div>
+      <button type="button" class="reveal" aria-expanded="false" aria-controls="answer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span>揭开答案</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye-off" aria-hidden="true" focusable="false"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"></path><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"></path><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"></path><path d="m2 2 20 20"></path></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="faq wrap" id="faq" aria-labelledby="faq-title">
+  <div><div class="chapter"><i></i>使用指南</div><h2 id="faq-title">常见问题</h2></div>
+  <div class="answers">
+    <details>
+      <summary>不会 LaTeX，也能写公式吗？<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary>
+      <p>可以。点笔记里的「公式练习」，跟着提示试写分式、上标和矩阵。在笔记正文按 <kbd>Option</kbd> + <kbd>=</kbd> 就能打开公式工作台，也可以在行首输入 <code>/gs</code> 后按回车。</p>
+    </details>
+    <details>
+      <summary>怎么选中整个分式，给它加上标？<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary>
+      <p>在 Mac 版中，按住符号拖到分母右上方的吸附点，保持按下，按 <kbd>Tab</kbd> 向外切换作用范围。等预览显示「整个分式」再松手。按 <kbd>Esc</kbd> 可取消拖动。</p>
+    </details>
+    <details>
+      <summary>笔记存在哪里？断网能用吗？<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary>
+      <p>笔记、日程与附件保存在这台 Mac 上。写笔记、编辑公式和自测都能离线进行。换电脑前记得备份笔记库和附件。复习进度需要单独备份。</p>
+    </details>
+    <details>
+      <summary>如何导入示例，导出可打印的讲义？<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary>
+      <p>先下载上方的 <a href="downloads/matrix-inverse.md" download="二阶矩阵求逆.md">Markdown 示例</a>。在「笔记库 → 导入」中预览并创建笔记，再从「笔记概览 → 导出」选择 A4 讲义或 PDF 自测卷。试卷可以保留挖空并附上独立答案页。</p>
+    </details>
+    <details>
+      <summary>可以在哪些设备上安装？<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary>
+      <p>这里提供 Apple Silicon Mac 预览版，采用本地签名，尚未经过 Apple 公证。可以在「关于本机」里查看芯片型号。手机、Windows 和 Intel Mac 可在此网页体验八点吸附。</p>
+    </details>
+  </div>
+</section>
+<section class="closing" aria-labelledby="end-title">
+  <canvas class="wave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 id="end-title">从第一行公式开始。</h2>
+    <button class="button" type="button" data-download aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true" focusable="false"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> 下载 MyTHink</button>
+  </div>
+</section>
+</main>
+<footer class="wrap footer">
+  <a class="brand" href="#overview"><img width="42" height="42" src="assets/mythink.svg" alt="">MyTHink</a>
+  <span>© 2026 MyTHink</span>
+  <a href="#overview">回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a>
+</footer>
+
+<dialog class="download" id="download" aria-labelledby="download-title">
+  <button type="button" autofocus class="icon close" data-close aria-label="关闭下载窗口"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+  <img src="assets/mythink.svg" alt="" width="86" height="86">
+  <h2 id="download-title">MyTHink for Mac</h2>
+  <p>macOS 预览版 · Apple Silicon · 150 MB</p>
+  <p class="notice"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>此版本采用本地签名，尚未经过 Apple 公证。macOS 可能阻止打开。请在确认软件来源后使用。</span></p>
+  <a class="button primary" id="zip" href="https://github.com/HUASHANGLIUSU/HUASHANGLIUSU.github.io/releases/download/mythink-mac-preview-8961be81/MyTHink-macOS-arm64.zip" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true" focusable="false"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>下载 ZIP 安装包</a>
+  <p class="install">解压后，将 MyTHink 拖入「应用程序」。</p>
+  <button class="quiet" type="button" data-try>先在网页试用八点吸附 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+</dialog>
+<dialog class="studio" id="studio" aria-label="放大体验八点吸附">
+  <div id="stage"></div>
+  <div class="inspector">
+    <h2>选择落点</h2>
+    <div class="legend"><button class="direction" type="button" data-go="0"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-left" aria-hidden="true" focusable="false"><path d="M7 17V7h10"></path><path d="M17 17 7 7"></path></svg>根指数</button>
+<button class="direction" type="button" data-go="1"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>分子</button>
+<button class="direction" type="button" data-go="2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>上标</button>
+<button class="direction" type="button" data-go="3"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>左侧</button>
+<button class="direction" type="button" data-go="4"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>右侧</button>
+<button class="direction" type="button" data-go="5"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-left" aria-hidden="true" focusable="false"><path d="M17 7 7 17"></path><path d="M17 17H7V7"></path></svg>对数底</button>
+<button class="direction" type="button" data-go="6"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true" focusable="false"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>分母</button>
+<button class="direction" type="button" data-go="7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-right" aria-hidden="true" focusable="false"><path d="m7 7 10 10"></path><path d="M17 7v10H7"></path></svg>下标</button></div>
+    <div class="code"><code id="latex-text"></code><button class="icon" type="button" data-copy aria-label="复制 LaTeX" title="复制 LaTeX"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></button></div>
+    <div class="extras"><span class="sr" id="copy-status" role="status"></span><span id="copy-note">选择符号和落点，即可复制对应的 LaTeX。</span><button type="button" data-close>完成</button></div>
+  </div>
+</dialog>
+<dialog class="zoom" id="zoom" aria-labelledby="zoom-title">
+  <div class="modal-head"><h2 id="zoom-title">功能截图</h2><button type="button" class="icon" aria-label="关闭大图" data-close autofocus><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+  <div class="zoom-scroll"><img alt="" id="zoom-img"></div>
+  <div class="zoom-tools">
+    <button type="button" class="icon" data-zoom-prev aria-label="上一张"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button>
+    <button type="button" id="full-size" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-in" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg><span>原始大小</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zoom-out" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></button>
+    <button type="button" class="icon" data-zoom-next aria-label="下一张"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+  </div>
+</dialog>
+<dialog class="tour" id="tour" aria-labelledby="tour-title">
+  <div class="modal-head"><h2 id="tour-title">MyTHink 操作演示</h2><button type="button" class="icon" aria-label="关闭演示" data-close autofocus><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+  <div class="cinema">
+    <div class="motion" aria-hidden="true">
+      <div class="motion-text"><div><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.476em;vertical-align:-0.9119em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.564em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span></span></span></span></span></div><div class="hit"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span><div class="aim"></div></div><div><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathrm">d</span><span class="mord mathnormal">x</span></span></span></span></span></div></div>
+      <div class="motion-result"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.476em;vertical-align:-0.9119em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.564em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">d</span><span class="mord mathnormal">x</span></span></span></span></span></div>
+      <div class="motion-source"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span></div>
+      <div class="motion-chip"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span><svg viewBox="0 0 40 43"><path d="M3 4Q2 1 5 2L36 18Q39 20 35 21L22 24L16 38Q14 41 13 37Z" fill="#087d67" stroke="white" stroke-width="2.8"/></svg></div>
+    </div>
+    <img alt="" hidden>
+  </div>
+  <div class="subtitles" aria-live="off"><strong></strong><span></span></div>
+  <div class="transport">
+    <button type="button" class="icon pause" aria-label="暂停"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true" focusable="false"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+    <div class="ticks" role="group" aria-label="演示进度"><button type="button" aria-label="跳到第 1 幕" data-scene="0"><span></span></button><button type="button" aria-label="跳到第 2 幕" data-scene="1"><span></span></button><button type="button" aria-label="跳到第 3 幕" data-scene="2"><span></span></button><button type="button" aria-label="跳到第 4 幕" data-scene="3"><span></span></button><button type="button" aria-label="跳到第 5 幕" data-scene="4"><span></span></button><button type="button" aria-label="跳到第 6 幕" data-scene="5"><span></span></button></div>
+    <span class="time">00:00 / 00:30</span>
+    <button type="button" class="icon" data-back aria-label="上一幕"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg></button>
+    <button type="button" class="icon" data-forward aria-label="下一幕"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg></button>
+  </div>
+</dialog>
+<noscript><p>互动体验需要浏览器启用 JavaScript。<a href="https://github.com/HUASHANGLIUSU/HUASHANGLIUSU.github.io/releases/download/mythink-mac-preview-8961be81/MyTHink-macOS-arm64.zip" download>下载 Mac 预览版（Apple Silicon，已本地签名，未公证）</a></p></noscript>
+</body>
+</html>

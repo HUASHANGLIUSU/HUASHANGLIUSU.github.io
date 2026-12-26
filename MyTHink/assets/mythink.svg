@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sea" x1=".12" y1="0" x2=".9" y2="1">
+      <stop stop-color="#34B59E"/><stop offset=".49" stop-color="#118575"/><stop offset="1" stop-color="#09594F"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".3" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".48"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity=".02"/><stop offset="1" stop-color="#042C29" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="chalk" x2="0" y2="1">
+      <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFFF7"/>
+    </linearGradient>
+    <path id="body" d="M512 100C699 100 785 100 852 168S924 328 924 512 924 788 856 856 699 924 512 924 236 924 168 856 100 699 100 512 100 236 168 168 325 100 512 100Z"/>
+    <path id="m" d="M244 692 321 376Q330 337 351 373L453 584 609 373Q635 338 637 381L647 640Q650 728 739 665"/>
+  </defs>
+  <use href="#body" fill="#05453D" opacity=".18" transform="translate(0 12)"/>
+  <use href="#body" fill="url(#sea)" stroke="url(#edge)" stroke-width="9"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#m" stroke="#063632" stroke-width="95" opacity=".2" transform="translate(0 12)"/>
+    <use href="#m" stroke="url(#chalk)" stroke-width="87"/>
+    <path stroke="#C6F8AE" stroke-width="39" d="M719 300C739 247 841 266 802 326L714 410H814"/>
+  </g>
+</svg>
