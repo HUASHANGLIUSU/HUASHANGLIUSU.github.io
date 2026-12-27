@@ -263,6 +263,69 @@
     still.showModal();
     sync();
   });
+  // Only an explicit request for a recording loads a video. Browsing these
+  // examples keeps the main animation's chapter, time and pause state intact.
+  const recording = $("#recording"), video = $("#clip"), options = $("#clip-menu");
+  const prevClip = $("#clip-prev"), nextClip = $("#clip-next"), failure = $("#clip-error");
+  const explanations = {
+    snap: "把 2 拖到 x 旁边，分别预览上标和分母。回到右上角松手，得到 x²。",
+    matrix: "开启拖拽复制，把矩阵左上角的 2 拖到 x 的右上角。原来的 2 还在。",
+    derive: "逐行回看推导。给 x 代入负数，检查化简前后的结果是否相同。",
+    cases: "从另一条公式拖出 x，补进分段函数的第一行，原式保持不变。",
+    notes: "输入 [[，选中另一篇笔记里的公式。在阅读模式下点开链接，预览原式。",
+    recall: "遮住求根公式的分母，自己填入 2a，再和原式核对。",
+    compare: "选中问题，引用另一篇笔记里的定义。点 S2 回看引用原文，核对预设的 AI 回答。",
+    quiz: "请 AI 根据选中的内容出题，先回答再插回笔记。这里使用预设的题目和答案。",
+    contest: "从一份虚构的校内通知中识别截止时间，核对后再安排备赛。",
+    week: "把三次练习加入周计划并创建笔记。从笔记返回周历，查看周一、周三和周六的安排。",
+    review: "从周历打开错题，独立重做、核对要点。标记已掌握，复习日程也会同步完成。",
+    backup: "预演恢复，先看备份和当前资料的差异，再把备份恢复到独立副本。"
+  };
+  for (const entry of menu.options) options.add(entry.cloneNode(true));
+  let clipIndex = 0;
+  function selectClip(n) {
+    clipIndex = n;
+    const id = shareIds[n];
+    options.value = String(n);
+    $("#clip-name").textContent = scenes[n].label;
+    $("#clip-count").textContent = pad(n+1)+" / "+pad(scenes.length);
+    $("#clip-comment").textContent = explanations[id];
+    prevClip.disabled = n === 0;
+    nextClip.disabled = n === scenes.length-1;
+    failure.hidden = true;
+    failure.querySelector("a").href = "assets/" + scenes[n].pic + ".png";
+    video.hidden = false;
+    video.src = "assets/demo/" + id + ".mp4";
+    // iOS Low Power Mode can require an additional tap. Native controls stay usable.
+    video.play().catch(() => {});
+  }
+  $("#watch-clip").addEventListener("click",() => {
+    recording.showModal();
+    sync();
+    selectClip(index);
+  });
+  options.addEventListener("change",() => selectClip(+options.value));
+  prevClip.addEventListener("click",() => selectClip(clipIndex-1));
+  nextClip.addEventListener("click",() => selectClip(clipIndex+1));
+  recording.addEventListener("keydown",e => {
+    if (e.target.matches("video,select") || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowLeft") prevClip.click();
+    if (e.key === "ArrowRight") nextClip.click();
+  });
+  video.addEventListener("error",() => {
+    if (!recording.open || !video.error) return;
+    failure.hidden = false;
+    video.hidden = true;
+  });
+  document.addEventListener("visibilitychange",() => {
+    if (document.hidden && recording.open) video.pause();
+  });
+  recording.addEventListener("close",() => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  });
+
   $("[data-share]").addEventListener("click",async()=>{
     const n=index;
     const url=new URL(document.querySelector("link[rel=canonical]").href);
