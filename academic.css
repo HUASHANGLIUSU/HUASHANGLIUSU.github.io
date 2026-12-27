@@ -56,8 +56,8 @@ nav a[aria-current]::after, nav a:hover::after {
 .language { font-size: .9rem; gap: .36rem; }
 .layout {
   display: grid;
-  grid-template-columns: 15.375rem minmax(0, 1fr);
-  gap: var(--gap);
+  grid-template-columns: 16.75rem minmax(0, 1fr);
+  gap: calc(var(--gap) - 1.375rem);
   align-items: start;
   margin-block: 3rem 4.25rem;
 }
@@ -77,6 +77,8 @@ address a { gap: .52rem; text-decoration: none; min-height: 2.25rem; width: fit-
 address .icon { width: 1.05rem; color: var(--soft); }
 .email { position: relative; width: fit-content; max-width: 100%; }
 #email-link { font-size: .85rem; font-family: Arial, var(--sans); min-width: 0; }
+#email-link span { overflow-wrap: normal; }
+@media (max-width: 310px) { #email-link span { overflow-wrap: anywhere; } }
 #copy {
   background: none; border: none; padding: .4rem; min-height: 2.3rem; cursor: pointer;
   position: relative; margin-left: .05rem;
