@@ -74,3 +74,19 @@ if (copy && navigator.clipboard?.writeText) {
     timer = setTimeout(() => { status.textContent = ''; }, 2200);
   });
 }
+
+// Leave native controls in place when scripts are unavailable.
+const startRecording = document.querySelector('.recording button');
+if (startRecording) {
+  const clip = document.getElementById(startRecording.getAttribute('aria-controls'));
+  if (clip?.canPlayType('video/mp4')) {
+    clip.controls = false;
+    startRecording.hidden = false;
+    startRecording.addEventListener('click', () => {
+      startRecording.hidden = true;
+      clip.controls = true;
+      clip.focus({ preventScroll: true });
+      clip.play().catch(() => { /* Playback may require a tap on the native controls. */ });
+    }, { once: true });
+  }
+}

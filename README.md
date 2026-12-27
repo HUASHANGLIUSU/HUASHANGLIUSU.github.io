@@ -8,9 +8,9 @@
 
 - 首页分别为 `index.html` 和 `en.html`。编辑时同步中英文内容及各节 ID。头像为 `assets/shuliang-guo.jpg`，取景由样式表中的 `.portrait` 控制。
 - DroneContract 目前只展示在研简介、任务设计示例和示意图 `assets/dronecontract.svg`。示意图不对应具体关卡或实验结果。
-- GeoChef、校园土地覆盖分类和地图冒险游戏使用原有的 `project-*.html` 与 `en-project-*.html` 地址。中文和英文详情页通过语言链接配对。
-- 新版共用 `academic.css` 和 `academic.js`。脚本负责当前章节提示、语言切换时保留锚点及邮箱复制。关闭脚本时，正文、站内链接和任务示例仍可用。
-- 原有三个预留项目页及其英文版保留原文件和资源，不列入项目列表。`MyTHink/` 是独立站点。
+- GeoChef、MyTHink、校园土地覆盖分类和地图冒险游戏使用 `project-*.html` 与 `en-project-*.html` 地址。中文和英文详情页通过语言链接配对。
+- 新版共用 `academic.css` 和 `academic.js`。脚本负责当前章节提示、语言切换时保留锚点、邮箱复制和录屏播放。关闭脚本时，正文、站内链接和任务示例仍可用。
+- 原有三个预留项目页及其英文版保留原文件和资源，不列入项目列表。`MyTHink/` 是独立站点。中英文首页通过 `#mythink` 定位项目。详情页引用独立站点的 `MyTHink/assets/demo/snap.mp4` 和分段演示链接，更新演示时请同步检查。
 - 在本地打开 `index.html` 即可检查布局。正式发布前请检查中英文链接、图片与窄屏显示。
 
 ## 旧版存档

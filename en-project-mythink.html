@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Shuliang Guo">
+  <meta name="description" content="MyTHink is a math notebook with eight-point snapping for editing formulas. See how it handles nested expressions, checks derivations and turns notes into practice questions.">
+  <title>MyTHink | Shuliang Guo</title>
+  <link rel="canonical" href="https://huashangliusu.github.io/en-project-mythink.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://huashangliusu.github.io/project-mythink.html">
+  <link rel="alternate" hreflang="en" href="https://huashangliusu.github.io/en-project-mythink.html">
+  <link rel="icon" href="assets/ecnu-emblem.png">
+  <link rel="stylesheet" href="academic.css?v=3795c82a">
+  <script src="academic.js?v=acfe2170" defer></script>
+</head>
+<body id="home" class="detail">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="en.html" lang="en"><img width="31" height="31" src="assets/ecnu-emblem.png" alt="">Shuliang Guo</a>
+      <nav aria-label="Main">
+        <a href="en.html#about">About</a>
+        <a href="en.html#projects">Projects</a>
+        <a href="en.html#awards">Awards</a>
+        <a href="en.html#experience">Education</a>
+      </nav>
+      <a class="language" lang="zh-CN" hreflang="zh-CN" href="project-mythink.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>中文</a>
+    </div>
+  </header>
+  <main id="main" class="project-detail-main">
+    <a class="back-link" href="en.html#mythink">← Back to projects</a>
+    <p class="detail-kicker">Math notes and interaction design</p>
+    <h1 class="detail-title mythink-title" id="detail-title" lang="en"><img width="48" height="48" src="MyTHink/assets/mythink.svg" alt="">MyTHink</h1>
+    <p class="detail-summary">A symbol’s position changes its meaning. In MyTHink, I designed eight snap points around each symbol. Drag a 2 to the upper right of x to preview x², or below it to preview x/2. Release to finish the edit.</p>
+    <div class="detail-meta">
+      <span>TypeScript</span><span>Electron</span><span>React</span><span>MathLive</span><span>SQLite</span>
+    </div>
+    <div class="detail-actions">
+      <a href="MyTHink/" hreflang="zh-CN">Product site</a>
+      <a href="MyTHink/#play-home" hreflang="zh-CN">Try snapping</a>
+      <a href="MyTHink/#study" hreflang="zh-CN">Full tour</a>
+    </div>
+    <figure class="detail-visual" id="demo">
+      <div class="recording">
+        <video id="snap-clip" controls muted playsinline preload="none" width="1080" height="720" poster="assets/mythink-editor.jpg" aria-label="Eight-point snapping in the Mac app" aria-describedby="video-note">
+          <source src="MyTHink/assets/demo/snap.mp4" type="video/mp4">
+          <a href="MyTHink/assets/demo/snap.mp4">Open the screen recording</a>
+        </video>
+        <button type="button" aria-controls="snap-clip" hidden>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.8v12.4L14 8z"/></svg>Watch demo · 11 s</span>
+        </button>
+      </div>
+      <figcaption id="video-note">In the Mac app, the same 2 moves from the exponent to the denominator and back. Releasing it at the upper right gives x².</figcaption>
+    </figure>
+    <section class="detail-panel" id="editing">
+      <h2>Choosing what to edit</h2>
+      <p>An x may be part of a denominator inside a matrix cell. While dragging, press Tab to switch between nested expressions or C to switch between moving and copying. In a <a href="MyTHink/?demo=matrix#study">matrix</a>, you can copy the 2 in the top left onto the x in the bottom right as an exponent. The original 2 stays in place. You can also drag a term from another equation to fill a blank in a <a href="MyTHink/?demo=cases#study">piecewise function</a>.</p>
+    </section>
+    <section class="detail-panel" id="study">
+      <h2>Turning a missed condition into a practice question</h2>
+      <p>Simplifying √(x²) to x assumes that x ≥ 0. <a href="MyTHink/?demo=derive#study">Replay the derivation</a> and substitute −2 to see the two sides evaluate to 2 and −2. Select that step and ask AI to <a href="MyTHink/?demo=compare#study">compare it with a definition in another note</a>. Follow the citation to check the source, then save the question as a <a href="MyTHink/?demo=quiz#study">practice card</a>.</p>
+    </section>
+    <section class="detail-panel" id="planning">
+      <h2>Planning practice around a competition</h2>
+      <p>After checking the campus deadline in the <a href="MyTHink/?demo=contest#study">competition library</a>, you can schedule separate sessions on Monday, Wednesday and Saturday. Each session has its own note. Open it from the <a href="MyTHink/?demo=week#study">weekly calendar</a> to continue a derivation or <a href="MyTHink/?demo=review#study">retry a missed question</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Shuliang Guo</span>
+    <a href="#home">Back to top<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 7-7 7 7m-7-6v15"/></svg></a>
+  </footer>
+</body>
+</html>

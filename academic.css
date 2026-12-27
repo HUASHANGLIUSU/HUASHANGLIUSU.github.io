@@ -1,4 +1,4 @@
-/* The homepage and the three public project pages share this stylesheet. */
+/* The homepage and public project pages share this stylesheet. */
 :root {
   color-scheme: light;
   --ink: #17283c;
@@ -142,10 +142,29 @@ footer .icon { width: 1em; }
 .back-link, .detail-kicker, .detail-meta, figcaption { font-size: .92rem; }
 .detail-kicker { color: var(--soft); margin-top: 2rem; }
 .detail-title { font: 700 clamp(1.8rem, 3.3vw, 2.4rem)/1.34 var(--serif); margin: .5rem 0 1rem; }
+.recording { position: relative; }
+.recording button:not([hidden]) {
+  display: flex; justify-content: center; align-items: flex-end;
+  position: absolute; inset: 0; width: 100%; padding: 0 0 4%;
+  color: white; font: 600 .92rem/1.4 var(--sans);
+  background: transparent; border: 0; cursor: pointer;
+}
+.recording button span {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 44px;
+  padding: .55rem 1rem; background: #103f37; border-radius: 1.6rem;
+  box-shadow: 0 2px 8px rgb(16 63 55 / 16%);
+}
+.recording button:hover span, .recording button:focus-visible span { background: #005c4e; }
+.mythink-title {
+  display: flex; align-items: center; gap: .18em; color: #132e2a;
+  font-family: var(--sans); font-weight: 760; letter-spacing: -.03913em;
+}
+.mythink-title img { width: 1.42em; height: 1.42em; margin-left: -.14em; }
 .detail-summary { font-size: 1.07rem; }
 .detail-meta { color: var(--soft); margin: .9rem 0; gap: .25rem .9rem; }
 .detail-visual, .detail-grid, .detail-panel, .detail-metric-grid { margin-top: 2rem; }
-.detail-visual img, .detail-result-figure img { margin-inline: auto; border: 1px solid var(--rule); border-radius: .22rem; }
+.detail-visual video { display: block; width: 100%; height: auto; }
+.detail-visual video, .detail-visual img, .detail-result-figure img { margin-inline: auto; border: 1px solid var(--rule); border-radius: .22rem; }
 .detail-list { padding-left: 1.35rem; }
 .detail-metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
 .detail-metric strong { display: block; font: 600 1.5rem/1.5 var(--serif); }
