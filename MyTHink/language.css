@@ -48,17 +48,7 @@ html[lang=en] .hero h1 em {margin-left:0}
 html[lang=en] .intro {line-height:1.65;letter-spacing:0;text-wrap:balance}
 html[lang=en] .button {white-space:nowrap}
 html[lang=en] .actions {gap:clamp(9px,1.05vw,14px)}
-html[lang=en] .film-heading h2,html[lang=en] .faq h2,html[lang=en] .feature-text h3 {text-wrap:balance;line-height:1.14}
-html[lang=en] .start-film {flex:none;white-space:nowrap}
-html[lang=en] .film-groups button {line-height:1.32;letter-spacing:-.015em}
-html[lang=en] #film[data-scene="notes"] .v-suggest {margin-left:11%;margin-top:1.7%;font-size:.9em}
-html[lang=en] #film[data-scene="notes"] .v-float:not(.v-suggest) {margin-left:5%}
-html[lang=en] .film-groups small {letter-spacing:0}
-html[lang=en] .cues button {line-height:1.42}
-html[lang=en] :is(.guide-actions,.film-links,[data-share],#film-next) {flex-shrink:0}
-html[lang=en] .story-guide h3 {line-height:1.13;letter-spacing:-.036em}
-html[lang=en] .film-caption {gap:20px}
-html[lang=en] .film-links {white-space:nowrap;gap:15px}
+html[lang=en] .faq h2,html[lang=en] .feature-text h3 {text-wrap:balance;line-height:1.14}
 html[lang=en] .feature-text p,html[lang=en] .lesson-info p,html[lang=en] .answers p {line-height:1.68}
 html[lang=en] .samples {gap:4px}
 html[lang=en] .samples a {white-space:nowrap;gap:6px}
@@ -66,35 +56,6 @@ html[lang=en] .legend button {gap:4px;letter-spacing:-.015em}
 html[lang=en] .extras span {line-height:1.4}
 html[lang=en] .feedback {line-height:1.45}
 html[lang=en] .download p {line-height:1.55}
-html[lang=en] #clip-comment {min-height:3.16em;display:flex;align-items:center}
-html[lang=en] #clip-count {font-variant-numeric:tabular-nums}
-@container (max-width:980px) {
-  html[lang=en] .film-groups button {font-size:14px}
-  html[lang=en] .film-links {gap:12px}
-}
-@container (min-width:591px) and (max-width:805px) {
-  html[lang=en] .film-groups button {flex-direction:column;gap:5px;justify-content:center}
-}
-@container (max-width:590px) {
-  html[lang=en] .film-groups button {font-size:13px;gap:4px}
-  html[lang=en] .film-links {gap:4px}
-  html[lang=en] .film-bar .lights {display:none}
-  html[lang=en] #film-home .film-bar {grid-template-columns:1fr auto}
-  html[lang=en] #film-home .scene-selector {justify-self:start}
-  html[lang=en] #scene-count {display:none}
-  html[lang=en] .cues {min-height:64px}
-}
-@container (max-width:406px) {
-  html[lang=en] .film-groups button {flex-direction:column;gap:4px;padding:8px 1px}
-  html[lang=en] .film-groups svg {width:19px;height:19px}
-  html[lang=en] #film-next {gap:3px;font-size:12px}
-  html[lang=en] [data-share] {gap:4px}
-}
-@container (max-width:330px) {
-  html[lang=en] .film-links {flex-wrap:wrap}
-  html[lang=en] #film-next svg {display:none}
-  html[lang=en] .story-label {font-size:12px}
-}
 @media (min-width:901px) and (max-width:1180px) {
   html[lang=en] .actions .button {padding-inline:clamp(14px,1.95vw,22px);font-size:clamp(.93rem,1.46vw,1.02rem)}
   html[lang=en] .intro {font-size:clamp(1rem,1.52vw,1.12rem)}
@@ -106,8 +67,6 @@ html[lang=en] #clip-count {font-variant-numeric:tabular-nums}
 @media (max-width:700px) {
   html[lang=en] .legend {grid-template-columns:repeat(2,minmax(0,1fr))}
   html[lang=en] .legend button {flex-direction:row;gap:7px}
-  html[lang=en] .clip-foot {align-items:center}
-  html[lang=en] #clip-comment {min-height:3.16em}
 }
 @media (max-width:550px) {
   html[lang=en] .intro {font-size:min(3.85vw,1.02rem);line-height:1.55}
@@ -129,9 +88,4 @@ html[lang=en] #clip-count {font-variant-numeric:tabular-nums}
   html[lang=en] .footer .brand img {display:none}
   html[lang=en] .actions .button {padding-inline:10px}
   html[lang=en] .hero .actions svg {width:16px;height:16px}
-  html[lang=en] .guide-actions {gap:6px}
-  html[lang=en] .guide-actions svg {width:14px}
-}
-@media (max-height:555px) and (orientation:landscape) {
-  html[lang=en] #clip-comment {min-height:2.64em}
 }

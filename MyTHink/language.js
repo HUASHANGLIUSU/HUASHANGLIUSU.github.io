@@ -5,7 +5,7 @@ window.MyTHinkLanguage = (() => {
   const english = document.documentElement.lang === "en";
   const link = document.querySelector("a.language");
   const other = link.getAttribute("href");
-  const film = document.getElementById("film");
+  const demos = document.getElementById("study");
   const workbench = document.getElementById("play-home");
   const faq = [...document.querySelectorAll(".answers details")];
   const key = "MyTHink.languageTransition";
@@ -33,15 +33,15 @@ window.MyTHinkLanguage = (() => {
         hash = "#play-home";
       } else if (!location.hash || scrollY < 15) hash = "";
     }
-    const scene = hash === "#study" && film.dataset.scene;
-    const dest = other + (scene ? "?demo=" + encodeURIComponent(scene) : "") + hash;
+    const scene = hash === "#study" && demos.dataset.current;
+    const dest = other + (scene ? "#demo-" + scene : hash);
     if (link.getAttribute("href") !== dest) link.setAttribute("href",dest);
   }
   // Both the introduction and the interactive editor belong to Overview.
   new IntersectionObserver(updateLink, {threshold:[0,.25,.75,1]}).observe(workbench);
   const changes = new MutationObserver(updateLink);
   changes.observe(document.getElementById("nav"), {subtree:true,attributes:true,attributeFilter:["aria-current"]});
-  changes.observe(film, {attributes:true,attributeFilter:["data-scene"]});
+  changes.observe(demos, {attributes:true,attributeFilter:["data-current"]});
   for (const event of ["load","pageshow","hashchange"]) window.addEventListener(event,updateLink);
   link.addEventListener("focus",updateLink);
   link.addEventListener("pointerdown",updateLink);
