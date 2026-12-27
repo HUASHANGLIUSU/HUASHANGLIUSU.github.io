@@ -1,5 +1,7 @@
 "use strict";
 (() => {
+  const { english: en, resume, saveWith } = window.MyTHinkLanguage || {english:document.documentElement.lang === "en", resume:{}, saveWith(){}};
+  const tr = (zh, english) => en ? english : zh;
   const $ = (sel, scope = document) => scope.querySelector(sel);
   const all = (sel, scope = document) => [...scope.querySelectorAll(sel)];
   const { directions, formulae } = window.MyTHinkExamples;
@@ -106,7 +108,7 @@
     copyBtn.classList.remove("copied");
     $("#copy-status").textContent = "";
     $("#copy-note").textContent =
-      mode === "done" ? "这是刚才组合出的公式。" : "选择符号和落点，即可复制对应的 LaTeX。";
+      mode === "done" ? tr("这是刚才组合出的公式。", "Copy the LaTeX for your new formula.") : tr("选择符号和落点，即可复制对应的 LaTeX。", "Choose a symbol and a snap point, then copy the LaTeX.");
   }
   function display(state, index = active) {
     mode = state;
@@ -115,7 +117,7 @@
     const done = state === "done",
       chosen = formulae[selected],
       item = chosen.results[index];
-    const name = directions[index][1];
+    const name = goals[index].textContent.trim();
     ports.forEach((item, i) => {
       item.classList.toggle("active", index === i);
       item.tabIndex = index === i ? 0 : -1;
@@ -126,15 +128,15 @@
     preview.innerHTML = state === "aim" ? `<b>${name}</b>${item.part}` : "";
     $(".hint-token").innerHTML = chosen.icon;
     $(".result-tag").hidden = result.hidden = $(".retry").hidden = !done;
-    $(".result-tag span").textContent = name + "已就位";
+    $(".result-tag span").textContent = en ? name + " applied" : name + "已就位";
     foot.hidden = done;
     if (done) {
       result.innerHTML = item.math;
-      result.setAttribute("aria-label", item.tex + "，点击重新选择吸附点");
-      status.textContent = chosen.label + " 已放在 " + name + "，" + item.tex;
+      result.setAttribute("aria-label", item.tex + tr("，点击重新选择吸附点", ". Choose another snap point."));
+      status.textContent = en ? `${name} selected. Result ${item.tex}` : chosen.label + " 已放在 " + name + "，" + item.tex;
     } else {
-      foot.textContent = state === "aim" ? "选择落点，松开或点击确认" : "拖动符号，或轻点任一吸附点";
-      status.textContent = "当前符号 " + chosen.label + "，" + name;
+      foot.textContent = state === "aim" ? tr("选择落点，松开或点击确认", "Release or tap to place it") : tr("拖动符号，或轻点任一吸附点", "Drag a symbol or tap a point");
+      status.textContent = en ? `Selected ${chosen.label}, ${name}` : "当前符号 " + chosen.label + "，" + name;
     }
     updateCode();
     if (state === "ready") trace();
@@ -142,7 +144,7 @@
   function reset() {
     selected = 0;
     display("ready", 2);
-    status.textContent = "已重置。可以选择符号或吸附点。";
+    status.textContent = tr("已重置。可以选择符号或吸附点。", "Reset. Choose a symbol or a snap point.");
   }
   function aim(i) {
     display("aim", i);
@@ -226,7 +228,7 @@
     } else {
       selected = previous.selected;
       display(previous.mode, previous.active);
-      status.textContent = "已取消拖动，原式保留。";
+      status.textContent = tr("已取消拖动，原式保留。", "Drag canceled. Your formula is unchanged.");
     }
   }
   for (const [i, el] of symbols.entries()) {
@@ -296,7 +298,12 @@
       endDrag(false);
     }
   });
-  display("ready", 2);
+  if (Number.isInteger(resume.symbol) && symbols[resume.symbol] &&
+      Number.isInteger(resume.port) && ports[resume.port] &&
+      ["aim","done","ready"].includes(resume.mode)) {
+    selected = resume.symbol;
+    display(resume.mode, resume.port);
+  } else display("ready", 2);
 
   // Reparent the same editor in the large view. The landing page keeps its height.
   const expand = $(".expand");
@@ -306,8 +313,8 @@
     opener = from;
     appHome.style.height = bench.offsetHeight + "px";
     $("#stage").append(bench);
-    expand.setAttribute("aria-label", "缩小体验");
-    expand.title = "缩小体验";
+    expand.setAttribute("aria-label", tr("缩小体验", "Close expanded editor"));
+    expand.title = tr("缩小体验", "Close expanded editor");
     studio.showModal();
     expand.focus({ preventScroll: true });
     trace();
@@ -316,8 +323,8 @@
     endDrag(false);
     appHome.append(bench);
     appHome.style.height = "";
-    expand.setAttribute("aria-label", "放大体验");
-    expand.title = "放大体验";
+    expand.setAttribute("aria-label", tr("放大体验", "Expand editor"));
+    expand.title = tr("放大体验", "Expand editor");
     opener?.focus({ preventScroll: true });
     trace();
   });
@@ -344,8 +351,8 @@
     if (code !== node.textContent) return;
     copyBtn.classList.toggle("copied", success);
     $("#copy-status").textContent = $("#copy-note").textContent = success
-      ? "已复制 LaTeX。"
-      : "已选中公式，请手动复制。";
+      ? tr("已复制 LaTeX。", "LaTeX copied.")
+      : tr("已选中公式，请手动复制。", "Formula selected. Use your keyboard to copy it.");
   });
   all("[data-close]").forEach((btn) => btn.addEventListener("click", () => btn.closest("dialog").close()));
   all("dialog").forEach((d) => {
@@ -379,7 +386,7 @@
   function menu(open) {
     topbar.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "收起导航" : "展开导航");
+    burger.setAttribute("aria-label", open ? tr("收起导航", "Close navigation") : tr("展开导航", "Open navigation"));
   }
   burger.addEventListener("click", () => menu(!topbar.classList.contains("open")));
   document.addEventListener("click", (e) => {
@@ -422,21 +429,21 @@
     },
     {
       image: "matrix",
-      title: "表格里的数字，<br>直接排成矩阵。",
-      copy: "粘贴数据，勾选要跳过的行名和列名，就能生成最多 6 × 6 的矩阵。原表留在笔记里，新矩阵还能接着拖动编辑。",
-      alt: "选择跳过首行和首列，将数据表转换成二阶矩阵",
+      title: tr("表格里的数字，<br>直接排成矩阵。", "Turn a table<br> into a matrix."),
+      copy: tr("粘贴数据，勾选要跳过的行名和列名，就能生成最多 6 × 6 的矩阵。原表留在笔记里，新矩阵还能接着拖动编辑。", "Paste a table and choose which headers to skip. Make a matrix up to 6 × 6, then drag symbols into individual entries. The original table stays in your note."),
+      alt: tr("选择跳过首行和首列，将数据表转换成二阶矩阵", "Converting a table into a 2 × 2 matrix after skipping the first row and column"),
     },
     {
       image: "recall",
-      title: "把容易忘的部分，<br>留给自己填。",
-      copy: "在自己的笔记里选中分母、根号里的式子或矩阵中的一格。自测时动手补全，再对照原式检查书写结构。",
-      alt: "求根公式隐藏了分母和被开方项，等待作答",
+      title: tr("把容易忘的部分，<br>留给自己填。", "Hide the part<br> you tend to forget."),
+      copy: tr("在自己的笔记里选中分母、根号里的式子或矩阵中的一格。自测时动手补全，再对照原式检查书写结构。", "Select a denominator, a term under a radical or a single matrix entry in your notes. Fill it in from memory, then check your work against the original."),
+      alt: tr("求根公式隐藏了分母和被开方项，等待作答", "The quadratic formula with its denominator and the term under the radical hidden for practice"),
     },
     {
       image: "plan",
-      title: "约个时间，<br>再做一遍。",
-      copy: "把需要重练的题安排到周计划。时间到了，点击日历里的复习时段，就能直接打开这组题。",
-      alt: "在周计划的复习时段中打开单位矩阵题组",
+      title: tr("约个时间，<br>再做一遍。", "Set a time<br> to try again."),
+      copy: tr("把需要重练的题安排到周计划。时间到了，点击日历里的复习时段，就能直接打开这组题。", "Add a problem set to your weekly plan. When it’s time to review, open the calendar event to return directly to those questions."),
+      alt: tr("在周计划的复习时段中打开单位矩阵题组", "Opening exercises on the identity matrix from a scheduled review"),
     },
   ];
   let story = 0;
@@ -446,7 +453,7 @@
   function normalSize(zoomed) {
     $(".zoom-scroll").classList.toggle("natural", zoomed);
     zoomButton.setAttribute("aria-pressed", String(zoomed));
-    $("span", zoomButton).textContent = zoomed ? "适应窗口" : "原始大小";
+    $("span", zoomButton).textContent = zoomed ? tr("适应窗口", "Fit to window") : tr("原始大小", "Actual size");
     $(".zoom-scroll").scrollTo(0, 0);
   }
   function syncZoom() {
@@ -506,6 +513,8 @@
   [large, zoomButton].forEach((el) =>
     el.addEventListener("click", () => normalSize(zoomButton.getAttribute("aria-pressed") !== "true")),
   );
+  if (Number.isInteger(resume.story) && stories[resume.story]) showStory(resume.story);
+
   const reveal = $(".reveal"),
     entries = all(".hidden-matrix input"),
     quizStatus = $("#quiz-status");
@@ -520,9 +529,9 @@
       if (complete) el.setAttribute("aria-invalid", String(!ok));
       else el.removeAttribute("aria-invalid");
     });
-    if (!complete) quizStatus.textContent = "填满四格后自动核对";
-    else if (correct === 4) quizStatus.textContent = "四格全对！再试试用矩阵乘法检验。";
-    else quizStatus.textContent = "答对 " + correct + " 格，试着再算一下标记的格子。";
+    if (!complete) quizStatus.textContent = tr("填满四格后自动核对", "Fill all four entries to check your answer.");
+    else if (correct === 4) quizStatus.textContent = tr("四格全对！再试试用矩阵乘法检验。", "All four correct! Check by multiplying the matrices.");
+    else quizStatus.textContent = en ? `${correct} of 4 correct. Check the highlighted entries.` : "答对 " + correct + " 格，试着再算一下标记的格子。";
     quizStatus.classList.toggle("ok", correct === 4);
   }
   entries.forEach((el, i) => {
@@ -536,11 +545,11 @@
   reveal.addEventListener("click", () => {
     const visible = reveal.getAttribute("aria-expanded") === "false";
     reveal.setAttribute("aria-expanded", String(visible));
-    $("span", reveal).textContent = visible ? "再做一次" : "揭开答案";
+    $("span", reveal).textContent = visible ? tr("再做一次", "Try again") : tr("揭开答案", "Show answer");
     $(".hidden-matrix").hidden = visible;
     $(".filled-matrix").hidden = !visible;
     if (visible) {
-      quizStatus.textContent = "主对角线交换，另外两个数变号。";
+      quizStatus.textContent = tr("主对角线交换，另外两个数变号。", "Swap the diagonal entries. Negate the other two.");
       quizStatus.classList.remove("ok");
     } else {
       entries.forEach((el) => (el.value = ""));
@@ -548,16 +557,33 @@
     }
     $(".quiz").setAttribute(
       "aria-label",
-      "B 的两行分别是 2、1 和 1、3，行列式等于 5。" +
-        (visible ? "B 的逆矩阵为五分之一乘以两行分别是 3、负 1 和负 1、2 的矩阵。" : "求 B 的逆矩阵。"),
+      tr("B 的两行分别是 2、1 和 1、3，行列式等于 5。", "The rows of B are 2, 1 and 1, 3. Its determinant is 5. ") +
+        (visible ? tr("B 的逆矩阵为五分之一乘以两行分别是 3、负 1 和负 1、2 的矩阵。", "The inverse is one fifth times the matrix with rows 3, minus 1 and minus 1, 2.") : tr("求 B 的逆矩阵。", "Find the inverse of B.")),
     );
   });
+
+  // Store only the four small numeric entries during a language switch.
+  const answer = value => {
+    if (typeof value !== "string") return "";
+    const normalized = value.normalize("NFKC");
+    return /^[+−–\d -]{0,4}$/.test(normalized) ? normalized : "";
+  };
+  if (Array.isArray(resume.answers)) {
+    entries.forEach((el, i) => { el.value = answer(resume.answers[i]); });
+    review();
+    if (resume.revealed === true) reveal.click();
+  }
+  saveWith(() => ({
+    symbol:selected, port:active, mode, story,
+    answers:entries.map(el => answer(el.value)),
+    revealed:reveal.getAttribute("aria-expanded") === "true",
+  }));
 
   // file: documents have opaque origins in some browsers. Keep the user on the page when
   // downloading a PDF or Markdown example. Hosted sites use the regular relative links.
   if (location.protocol === "file:") {
     const assets = document.createElement("script");
-    assets.src = "assets/samples.js";
+    assets.src = en ? "assets/samples-en.js" : "assets/samples.js";
     document.head.appendChild(assets);
     for (const link of all("a[download]:not(#zip)"))
       link.addEventListener("click", (e) => {

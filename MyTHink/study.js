@@ -1,5 +1,7 @@
 "use strict";
 (() => {
+  const { english: en, resume, saveWith } = window.MyTHinkLanguage || {english:document.documentElement.lang === "en", resume:{}, saveWith(){}};
+  const tr = (zh, english) => en ? english : zh;
   const scenes = window.MyTHinkScenes;
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
@@ -15,9 +17,14 @@
   const stamp = n => pad(Math.floor(n / 60)) + ":" + pad(Math.floor(n % 60));
   const clamp = x => Math.max(0, Math.min(x, 1));
   const ease = t => t * t * (3 - 2 * t);
-  const first = Math.max(0, shareIds.indexOf(new URLSearchParams(location.search).get("demo")));
+  const target = shareIds.indexOf(new URLSearchParams(location.search).get("demo"));
+  const first = Math.max(0, target);
   let time = first * seconds, index = -1, step = -1, path = [], spans = [], inks = [], texts = [], ghosts = [];
-  let requested = !reduceMotion && !navigator.connection?.saveData;
+  const restoreTime = Number.isFinite(resume.t) && resume.t >= 0 && resume.t <= length &&
+    (target < 0 || Math.min(scenes.length - 1, Math.floor(resume.t / seconds)) === first);
+  if (restoreTime) time = resume.t;
+  let requested = !reduceMotion && !navigator.connection?.saveData && (!restoreTime || resume.playing === true);
+  saveWith(() => ({t:time,playing:requested}));
   let inView = false, running = false, raf = 0, last = 0;
   let isSeeking = false, resumeSeek = false, copyReset = 0, shareReset = 0, moves = [];
   const status = $("#film-status");
@@ -56,19 +63,20 @@
     player.dataset.scene = shareIds[n];
     menu.value = n;
     $("#scene-name").textContent = s.label;
-    $("#scene-label").textContent = ["公式工作台","数学笔记","AI 原生","竞赛库","周计划","备份与恢复"][s.topic];
+    $("#scene-label").textContent = tr(["公式工作台","数学笔记","AI 原生","竞赛库","周计划","备份与恢复"],
+      ["Formula editor","Math notes","AI assistant","Competitions","Weekly plan","Backup and restore"])[s.topic];
     $("#scene-count").textContent = pad(n+1)+" / "+scenes.length;
-    $("#scene-heading").innerHTML = s.heading.replace("|","<br>");
-    s.steps.forEach((label,i) => { cues[i].querySelector("span").textContent = label; cues[i].setAttribute("aria-label","查看第 "+(i+1)+" 步，"+label); });
+    $("#scene-heading").innerHTML = s.heading.replace("|",en ? "<br> " : "<br>");
+    s.steps.forEach((label,i) => { cues[i].querySelector("span").textContent = label; cues[i].setAttribute("aria-label",en ? `Show step ${i+1}. ${label}` : "查看第 "+(i+1)+" 步，"+label); });
     chapters.forEach((b,i) => b.setAttribute("aria-pressed", String(i === s.topic)));
     skips[0].disabled = !n;
     skips[1].disabled = n === scenes.length-1;
-    $("#film-next span").textContent = n === scenes.length-1 ? "重新播放" : "下一段 · "+scenes[n+1].label;
+    $("#film-next span").textContent = n === scenes.length-1 ? tr("重新播放", "Replay") : tr("下一段 · ", "Next · ")+scenes[n+1].label;
     $("[data-formula-copy]").hidden = !s.tex;
-    $("[data-formula-copy] span").textContent = "复制公式";
+    $("[data-formula-copy] span").textContent = tr("复制公式", "Copy formula");
     clearTimeout(copyReset);
     clearTimeout(shareReset);
-    $("[data-share] span").textContent="复制本段链接";
+    $("[data-share] span").textContent=tr("复制本段链接", "Copy demo link");
     frame.innerHTML = s.html;
     const timed = (key) => [...frame.querySelectorAll("[data-"+key+"]")].map(el => [el,...el.dataset[key].split(" ").map(Number)]);
     spans = timed("span");
@@ -133,7 +141,7 @@
         if (k===i) el.setAttribute("aria-current","step");
         else el.removeAttribute("aria-current");
       });
-      bar.setAttribute("aria-valuetext",scenes[n].label+"，第 "+(k+1)+" 步，"+scenes[n].steps[k]);
+      bar.setAttribute("aria-valuetext",scenes[n].label+tr("，第 ",", step ")+(k+1)+tr(" 步，",". ")+scenes[n].steps[k]);
     }
     bar.value = time.toFixed(1);
     bar.style.setProperty("--played",(time/length)*100+"%");
@@ -159,7 +167,7 @@
       if (go) raf = requestAnimationFrame(tick);
     }
     player.dataset.state = running ? "playing" : time>=length ? "finished" : "paused";
-    play.title = running ? "暂停" : time>=length ? "重新播放" : "播放";
+    play.title = running ? tr("暂停", "Pause") : time>=length ? tr("重新播放", "Replay") : tr("播放", "Play");
     play.setAttribute("aria-label",play.title);
   }
   function seek(to, autoplay = requested, announce = true) {
@@ -168,7 +176,7 @@
     last = performance.now();
     draw();
     sync();
-    if (announce) status.textContent = scenes[index].label+"，"+scenes[index].steps[step];
+    if (announce) status.textContent = scenes[index].label+tr("，",". ")+scenes[index].steps[step];
   }
   const goTo = n => seek(n*seconds+(reduceMotion ? 2.55 : 0),!reduceMotion);
   function toggle() { seek(time===length ? 0 : time,!running); }
@@ -235,7 +243,7 @@
       home.append(player);
       home.style.height = "";
     }
-    expand.title = on ? "退出放大" : "放大演示";
+    expand.title = on ? tr("退出放大", "Exit expanded tour") : tr("放大演示", "Expand tour");
     expand.setAttribute("aria-label", expand.title);
     expand.focus({preventScroll:true});
     measure();
@@ -248,7 +256,7 @@
   const size = $("#still-size"), image = $("#still-image");
   function resizePicture(native) {
     size.setAttribute("aria-pressed",String(native));
-    size.querySelector("span").textContent = native?"适应窗口":"原始大小";
+    size.querySelector("span").textContent = native?tr("适应窗口", "Fit to window"):tr("原始大小", "Actual size");
     image.classList.toggle("natural",native);
     image.parentElement.scrollTo(0,0);
   }
@@ -283,13 +291,44 @@
   };
   for (const entry of menu.options) options.add(entry.cloneNode(true));
   let clipIndex = 0;
+  // Timed text is available below the original Mac recordings and in the
+  // native player's captions menu. No external tracks or network calls.
+  const captions = en && window.MyTHinkCaptions;
+  const comment = $("#clip-comment");
+  let currentLines = [], cc;
+  function syncCaption() {
+    if (!currentLines.length) return;
+    const t = video.currentTime;
+    let i = currentLines.length - 1;
+    while (i && t < currentLines[i][0]) i--;
+    const text = currentLines[i][1];
+    if (comment.textContent !== text) comment.textContent = text;
+  }
+  if (captions) {
+    for (const event of ["timeupdate","seeked","playing"]) video.addEventListener(event,syncCaption);
+    if (window.VTTCue && video.addTextTrack) {
+      cc = video.addTextTrack("captions","English","en");
+      video.addEventListener("loadedmetadata",()=>{
+        if (!recording.open || !Number.isFinite(video.duration)) return;
+        const mode = cc.mode;
+        cc.mode = "hidden";
+        for (const cue of Array.from(cc.cues || [])) cc.removeCue(cue);
+        currentLines.forEach(([start, text],i)=>{
+          const end = Math.min(currentLines[i+1]?.[0] ?? video.duration,video.duration);
+          if (end > start) cc.addCue(new VTTCue(start,end,text));
+        });
+        cc.mode = mode;
+      });
+    }
+  }
   function selectClip(n) {
     clipIndex = n;
     const id = shareIds[n];
     options.value = String(n);
     $("#clip-name").textContent = scenes[n].label;
     $("#clip-count").textContent = pad(n+1)+" / "+pad(scenes.length);
-    $("#clip-comment").textContent = explanations[id];
+    currentLines = captions?.[id] || [];
+    comment.textContent = currentLines[0]?.[1] || (en ? scenes[n].steps.join(" ") : explanations[id]);
     prevClip.disabled = n === 0;
     nextClip.disabled = n === scenes.length-1;
     failure.hidden = true;
@@ -335,10 +374,10 @@
       await navigator.clipboard.writeText(url.href);
       if(n!==index) return;
       const label=$("[data-share] span");
-      status.textContent=label.textContent="链接已复制";
+      status.textContent=label.textContent=tr("链接已复制", "Link copied");
       clearTimeout(shareReset);
-      shareReset=setTimeout(()=>{label.textContent="复制本段链接";},1700);
-    } catch { window.prompt("复制本段链接",url.href); }
+      shareReset=setTimeout(()=>{label.textContent=tr("复制本段链接", "Copy demo link");},1700);
+    } catch { window.prompt(tr("复制本段链接", "Copy demo link"),url.href); }
   });
   $("[data-formula-copy]").addEventListener("click",async()=>{
     const n = index;
@@ -348,12 +387,12 @@
       await navigator.clipboard.writeText(tex);
       if (index!==n) return;
       const label=$("[data-formula-copy] span");
-      label.textContent = "已复制";
-      status.textContent="LaTeX 已复制";
+      label.textContent = tr("已复制", "Copied");
+      status.textContent=tr("LaTeX 已复制", "LaTeX copied");
       clearTimeout(copyReset);
-      copyReset = setTimeout(()=>{label.textContent = "复制公式";},1750);
+      copyReset = setTimeout(()=>{label.textContent = tr("复制公式", "Copy formula");},1750);
     } catch {
-      window.prompt("复制 LaTeX",tex);
+      window.prompt(tr("复制 LaTeX", "Copy LaTeX"),tex);
     }
   });
   const logo=$("[data-brand-motion]");
