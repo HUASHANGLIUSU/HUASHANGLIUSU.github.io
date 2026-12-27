@@ -103,6 +103,10 @@ address .icon { width: 1.05rem; color: var(--soft); }
 .project h3 a:hover { text-decoration: underline; color: var(--link); }
 .project small { margin-left: .45rem; font-size: .81rem; font-weight: normal; color: var(--soft); white-space: nowrap; }
 .project p { font-size: .96rem; line-height: 1.75; margin-top: .32rem; }
+#dronecontract { row-gap: .45rem; align-items: center; }
+#dronecontract .project-overview { grid-column: 1 / -1; }
+#dronecontract .project-overview > p + p { margin-top: .65rem; text-wrap: pretty; }
+#dronecontract details { margin-top: .55rem; }
 .figure {
   margin-top: .18rem;
   background: #f6f8fa;
@@ -205,6 +209,10 @@ figcaption { margin-top: .6rem; }
   .identity { gap: .35rem .85rem; }
   address { font-size: .85rem; }
   #email-link { font-size: .81rem; }
+}
+@media (max-width: 850px) {
+  address { display: grid; grid-template-columns: max-content auto; justify-content: start; column-gap: 1.3rem; }
+  .email { grid-column: 1 / -1; }
 }
 @media print {
   .masthead, .skip, footer a, #copy, .back-link { display: none; }
