@@ -2,7 +2,6 @@
 (() => {
   const $ = (sel, scope = document) => scope.querySelector(sel);
   const all = (sel, scope = document) => [...scope.querySelectorAll(sel)];
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const { directions, formulae } = window.MyTHinkExamples;
   // A parametric grid on the page itself, with no background animation or external requests.
   function draw(canvas) {
@@ -412,7 +411,7 @@
   window.addEventListener("scroll", scroll, { passive: true });
   window.addEventListener("resize", scroll);
   scroll();
-  const tabs = all("[role=tab]"),
+  const tabs = all("#features [role=tab]"),
     panel = $("#feature");
   const stories = [
     {
@@ -552,128 +551,6 @@
       "B 的两行分别是 2、1 和 1、3，行列式等于 5。" +
         (visible ? "B 的逆矩阵为五分之一乘以两行分别是 3、负 1 和负 1、2 的矩阵。" : "求 B 的逆矩阵。"),
     );
-  });
-
-  // The tour only starts on request. No codec, remote video, or hidden player.
-  const tour = $("#tour"),
-    play = $(".pause"),
-    ticks = all("[data-scene]");
-  const scenes = [
-    ["拖动一个符号", "把 2 拖到 x 旁边，移向右上角的吸附点。"],
-    ["松手，写成平方", "右上方表示上标。换到正上方，同一个 2 就会成为分子。"],
-    ["在矩阵里编辑", "点击矩阵中的元素，同样可以用八点吸附添加上标。", "snap"],
-    ["逐行回看推导", "用左右方向键翻看推导，记下每一步用到的理由。", "derive"],
-    ["给自己出一道题", "把分母和根号里的式子藏起来，合上原文再动手填。", "recall"],
-    ["把复习放进日历", "点开安排好的时段，直接回到这组练习。", "plan"],
-  ];
-  const moving = $(".motion"),
-    frame = $(".cinema img"),
-    chip = $(".motion-chip");
-  const points = directions.map(([, , x, y]) => {
-    const dot = document.createElement("i");
-    dot.style.left = (x + 1) * 50 + "%";
-    dot.style.top = (y + 1) * 50 + "%";
-    $(".aim").append(dot);
-    return dot;
-  });
-  let playing = false,
-    last = 0,
-    elapsed = 0,
-    scene = -1,
-    request = 0;
-  const stepMs = 5000;
-  const duration = scenes.length * stepMs;
-  const clamp = (v) => Math.min(1, Math.max(0, v));
-  function drawFrame() {
-    const n = Math.min(scenes.length - 1, Math.floor(elapsed / stepMs));
-    if (scene !== n) {
-      scene = n;
-      const [label, detail, image] = scenes[n];
-      $(".subtitles strong").textContent = label;
-      $(".subtitles span").textContent = detail;
-      moving.hidden = !!image;
-      frame.hidden = !image;
-      if (image) {
-        frame.src = "assets/shots/" + image + ".png";
-        frame.alt = detail;
-      }
-      $(".motion-text").hidden = $(".motion-chip").hidden = $(".motion-source").hidden = n !== 0;
-      $(".motion-result").hidden = n !== 1;
-      ticks.forEach((b, k) => {
-        if (n === k) b.setAttribute("aria-current", "step");
-        else b.removeAttribute("aria-current");
-      });
-      tour.querySelector("[data-back]").disabled = n === 0;
-      tour.querySelector("[data-forward]").disabled = n === scenes.length - 1;
-    }
-    if (!n) {
-      const t = reduced.matches ? 1 : clamp((elapsed - 410) / 2950);
-      const pos = t * t * (3 - 2 * t);
-      chip.style.left = 24 + 36 * pos + 10 * Math.sin(Math.PI * pos) + "%";
-      chip.style.top = 81 - 57 * pos + "%";
-      points[2].classList.toggle("active", t > 0.76);
-    }
-    ticks.forEach((btn, i) => {
-      const percent = clamp(elapsed / stepMs - i) * 100;
-      btn.style.setProperty("--elapsed", percent + "%");
-    });
-    $(".time").textContent = "00:" + String(Math.floor(elapsed / 1000)).padStart(2, "0") + " / 00:30";
-  }
-  function tick(now) {
-    if (!playing || !tour.open) return;
-    elapsed = Math.min(duration, elapsed + Math.max(0, now - last));
-    last = now;
-    drawFrame();
-    if (elapsed >= duration) setPlay(false);
-    else request = requestAnimationFrame(tick);
-  }
-  function setPlay(on) {
-    cancelAnimationFrame(request);
-    if (on && elapsed >= duration) elapsed = 0;
-    playing = on;
-    tour.dataset.state = playing ? "playing" : elapsed >= duration ? "finished" : "paused";
-    play.setAttribute("aria-label", playing ? "暂停" : elapsed >= duration ? "重新播放" : "播放");
-    last = performance.now();
-    if (on) request = requestAnimationFrame(tick);
-  }
-  function jump(n) {
-    elapsed = stepMs * Math.max(0, Math.min(n, scenes.length - 1));
-    drawFrame();
-    setPlay(playing);
-  }
-  $("[data-watch]").addEventListener("click", () => {
-    elapsed = 0;
-    tour.showModal();
-    drawFrame();
-    setPlay(!reduced.matches);
-    scenes.slice(2).forEach(([, , src]) => {
-      const img = new Image();
-      img.src = "assets/shots/" + src + ".png";
-    });
-  });
-  tour.addEventListener("close", () => setPlay(false));
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && tour.open) setPlay(false);
-  });
-  reduced.addEventListener("change", () => {
-    if (reduced.matches && tour.open) {
-      setPlay(false);
-      drawFrame();
-    }
-  });
-  play.addEventListener("click", () => setPlay(!playing));
-  $("[data-back]").addEventListener("click", () => jump(scene - 1));
-  $("[data-forward]").addEventListener("click", () => jump(scene + 1));
-  ticks.forEach((el, i) => el.addEventListener("click", () => jump(i)));
-  tour.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault();
-      jump(scene + (e.key === "ArrowRight" ? 1 : -1));
-    }
-    if (e.key === " " && e.target.tagName !== "BUTTON") {
-      e.preventDefault();
-      setPlay(!playing);
-    }
   });
 
   // file: documents have opaque origins in some browsers. Keep the user on the page when

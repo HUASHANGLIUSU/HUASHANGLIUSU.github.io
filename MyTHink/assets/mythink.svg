@@ -1,22 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <defs>
-    <linearGradient id="sea" x1=".12" y1="0" x2=".9" y2="1">
-      <stop stop-color="#34B59E"/><stop offset=".49" stop-color="#118575"/><stop offset="1" stop-color="#09594F"/>
-    </linearGradient>
-    <linearGradient id="edge" x2=".3" y2="1">
-      <stop stop-color="#FFFFFF" stop-opacity=".48"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity=".02"/><stop offset="1" stop-color="#042C29" stop-opacity=".42"/>
-    </linearGradient>
-    <linearGradient id="chalk" x2="0" y2="1">
-      <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFFF7"/>
-    </linearGradient>
-    <path id="body" d="M512 100C699 100 785 100 852 168S924 328 924 512 924 788 856 856 699 924 512 924 236 924 168 856 100 699 100 512 100 236 168 168 325 100 512 100Z"/>
-    <path id="m" d="M244 692 321 376Q330 337 351 373L453 584 609 373Q635 338 637 381L647 640Q650 728 739 665"/>
-  </defs>
-  <use href="#body" fill="#05453D" opacity=".18" transform="translate(0 12)"/>
-  <use href="#body" fill="url(#sea)" stroke="url(#edge)" stroke-width="9"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <use href="#m" stroke="#063632" stroke-width="95" opacity=".2" transform="translate(0 12)"/>
-    <use href="#m" stroke="url(#chalk)" stroke-width="87"/>
-    <path stroke="#C6F8AE" stroke-width="39" d="M719 300C739 247 841 266 802 326L714 410H814"/>
-  </g>
+<path id="tile" d="M382 100 H642 C747 100 792 110 833 136 C861 154 881 174 899 211 C918 252 924 295 924 382 V642 C924 747 914 792 888 833 C870 861 850 881 813 899 C772 918 729 924 642 924 H382 C277 924 232 914 191 888 C163 870 143 850 125 813 C106 772 100 729 100 642 V382 C100 277 110 232 136 191 C154 163 174 143 211 125 C252 106 295 100 382 100 Z" fill="#FCFCF6"/>
+<g id="symbol">
+<path fill="#073B3E" d="M208.28 467.92 Q194 445 221 445 L322 445 Q349 445 363.11 468.02 L428.3 574.33 Q433 582 436.31 573.63 L547.08 293.11 Q557 268 584 268 L783 268 Q810 268 810 295 L810 357 Q810 384 783 384 L649 384 Q640 384 636.59 392.33 L500.24 725.02 Q490 750 463 750 L411 750 Q384 750 369.72 727.08Z"/><circle cx="719" cy="553" r="74" fill="#067467"/>
+</g>
 </svg>
