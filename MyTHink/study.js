@@ -268,10 +268,24 @@
       tickFrame=requestAnimationFrame(tick);
     }
   }
+  // Keep the last visible article across a phone/tablet rotation, even if
+  // a dialog is open. Browser chrome changes height without changing width.
+  let viewWidth=innerWidth, viewHeight=innerHeight, reading=null, turned=false;
   function update() {
+    const width=innerWidth, height=innerHeight;
+    if (reading && (width>height)!==(viewWidth>viewHeight) &&
+        Math.abs(width-viewWidth)>=64 && Math.min(width,viewWidth)<=900) turned=true;
+    viewWidth=width;
+    viewHeight=height;
     if(document.hidden) return run(null);
-    if(expanded && theater.open) return run(expanded.enabled()?expanded:null);
+    // The theater's close handler puts the original figure back before refresh.
+    if(expanded) return run(theater.open && expanded.enabled()?expanded:null);
     if($("dialog[open]")) return run(null);
+    if(turned && reading?.hash===location.hash){
+      reading.article.scrollIntoView({behavior:"instant",block:"start"});
+    }
+    turned=false;
+    reading=null;
     const head=header.getBoundingClientRect().bottom;
     const base=head+(getComputedStyle(nav).position==="sticky"?nav.offsetHeight:0);
     const bottom=innerHeight, room=bottom-base;
@@ -300,9 +314,11 @@
     }
     if(!selected) return run(null);
     if(manual!==selected)manual=null;
+    if(canPlay) reading={article:selected.article,hash:location.hash};
     identify(selected);
     run(canPlay&&selected.enabled()?selected:null);
   }
+
   function refresh(){
     if (!layoutFrame) layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;update()});
   }
