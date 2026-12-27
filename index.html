@@ -1,396 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="郭书良（千禧年）- 华东师范大学空间人工智能学院本科生个人主页">
-  <title>郭书良 | 空间人工智能个人名片</title>
-    <link rel="stylesheet" href="style.css?v=20260813-1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Shuliang Guo">
+  <meta name="description" content="郭书良，华东师范大学空间人工智能学院本科生。研究兴趣、DroneContract 与 GeoChef 等项目、竞赛获奖和访学经历。">
+  <title>郭书良 | 华东师范大学 · 空间人工智能学院</title>
+  <link rel="canonical" href="https://huashangliusu.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://huashangliusu.github.io/">
+  <link rel="alternate" hreflang="en" href="https://huashangliusu.github.io/en.html">
+  <link rel="icon" href="assets/ecnu-emblem.png">
+  <link rel="stylesheet" href="academic.css?v=20261227">
+  <script src="academic.js?v=20261227" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">跳转到主要内容</a>
-  <div class="scroll-progress" aria-hidden="true"></div>
-
-  <header class="site-header" aria-label="顶部导航">
-    <nav class="navbar container">
-      <a class="brand" href="#home" aria-label="返回首页">
-        <span class="brand-mark" aria-hidden="true">Q</span>
-        <span>千禧年</span>
-      </a>
-
-      <div class="nav-actions">
-        <button class="theme-toggle" type="button" aria-label="切换浅色模式" title="切换主题">
-          <span class="theme-icon" aria-hidden="true">☾</span>
-        </button>
-        <a class="language-switch" href="en.html" lang="en" aria-label="Switch to English">EN</a>
-        <button class="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-
-      <ul class="nav-menu" id="primary-menu">
-        <li><a class="nav-link active" href="#home">首页</a></li>
-        <li><a class="nav-link" href="#about">关于我</a></li>
-        <li><a class="nav-link" href="#skills">技能</a></li>
-        <li><a class="nav-link" href="#projects">项目</a></li>
-        <li><a class="nav-link" href="#experience">经历</a></li>
-        <li><a class="nav-link" href="#awards">获奖</a></li>
-        <li><a class="nav-link" href="#contact">联系方式</a></li>
-      </ul>
-    </nav>
+<body id="home" class="profile">
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#home" lang="en"><img width="31" height="31" src="assets/ecnu-emblem.png" alt="">Shuliang Guo</a>
+      <nav aria-label="主导航">
+        <a href="#about">个人简介</a>
+        <a href="#projects">项目</a>
+        <a href="#awards">竞赛获奖</a>
+        <a href="#experience">教育与交流</a>
+      </nav>
+      <a class="language" lang="en" hreflang="en" href="en.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+    </div>
   </header>
-
-  <main id="main">
-    <section class="hero section" id="home" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true">
-        <span class="grid-layer"></span>
-        <span class="orb orb-one"></span>
-        <span class="orb orb-two"></span>
+  <main class="wrap layout" id="main">
+    <aside class="identity" aria-label="个人信息与联系方式">
+      <div class="portrait"><img width="1437" height="1437" fetchpriority="high" src="assets/shuliang-guo.jpg" alt="郭书良"></div>
+      <div class="bio">
+        <h1>郭书良</h1>
+        <p class="role">2025 级本科生</p>
+        <p><a href="https://geoai.ecnu.edu.cn/">空间人工智能学院</a><br><a href="https://www.ecnu.edu.cn/">华东师范大学</a></p>
       </div>
-      <div class="container hero-layout">
-        <div class="hero-content reveal">
-          <div class="avatar-wrap">
-            <img class="avatar" src="assets/ecnu-emblem.png" alt="华东师范大学校徽">
-          </div>
-          <p class="eyebrow">Spatial AI · Remote Sensing · GIS</p>
-          <h1 id="hero-title">郭书良</h1>
-          <p class="name-line"><span>你也可以叫我</span><strong>千禧年</strong></p>
-          <p class="identity">华东师范大学空间人工智能学院本科生</p>
-          <p class="hero-summary">关注空间人工智能、遥感、GIS、计算机视觉与智能系统开发。</p>
-          <p class="signature">把空间数据转化为可理解、可决策、可落地的智能系统。</p>
-          <div class="hero-buttons">
-            <a class="btn btn-primary magnetic" href="#projects">查看项目</a>
-            <a class="btn btn-secondary magnetic" href="#contact">联系我</a>
-          </div>
+      <address id="contact">
+        <div class="email">
+          <a href="mailto:10251510463@stu.ecnu.edu.cn" id="email-link"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>10251510463@stu.ecnu.edu.cn</span></a>
+          <button type="button" id="copy" aria-label="复制邮箱" title="复制邮箱" hidden><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h.5"/></svg></button>
+          <span class="status" role="status"></span>
         </div>
-
-        <aside class="hero-panel reveal" aria-label="能力概览">
-          <div class="signal-card">
-            <span class="signal-dot"></span>
-            <span>AI + GIS workflow online</span>
-          </div>
-          <dl class="stat-grid">
-            <div>
-              <dt>方向</dt>
-              <dd>空间智能 / 低空智能体 / 无人机平台</dd>
-            </div>
-            <div>
-              <dt>技术栈</dt>
-              <dd>Python / C++</dd>
-            </div>
-            <div>
-              <dt>兴趣 / 实践</dt>
-              <dd>游戏开发 / 智能体开发 / 自主无人机</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container section-grid">
-        <div class="section-heading reveal">
-          <p class="eyebrow">About</p>
-          <h2 id="about-title">关于我</h2>
-        </div>
-        <div class="section-body reveal">
-          <p>
-            我关注空间人工智能、遥感与地理信息系统的交叉方向，希望把机器学习、深度学习和计算机视觉方法用于真实空间数据的理解、分析与决策。学习与项目实践中，我会同时重视算法效果、工程可复现性和系统可用性，尝试把遥感影像解译、GIS 分析、无人机任务规划与空间智能应用连接起来，形成能落地的智能工具。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Skills</p>
-          <h2 id="skills-title">技能方向</h2>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-card reveal">
-            <h3>编程语言</h3>
-            <div class="tag-list">
-              <span>Python</span>
-              <span>C++</span>
-              <span>HTML / CSS / JavaScript</span>
-            </div>
-          </article>
-          <article class="skill-card reveal">
-            <h3>空间信息技术</h3>
-            <div class="tag-list">
-              <span>GIS</span>
-              <span>遥感</span>
-              <span>ArcGIS Pro</span>
-            </div>
-          </article>
-          <article class="skill-card reveal">
-            <h3>人工智能</h3>
-            <div class="tag-list">
-              <span>机器学习</span>
-              <span>深度学习</span>
-              <span>计算机视觉</span>
-              <span>强化学习</span>
-            </div>
-          </article>
-          <article class="skill-card reveal">
-            <h3>开发工具</h3>
-            <div class="tag-list">
-              <span>Godot</span>
-              <span>Git</span>
-              <span>Isaac Sim</span>
-              <span>Unity</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Portfolio</p>
-          <h2 id="projects-title">项目展示</h2>
-        </div>
-
-        <div class="carousel-head reveal">
-          <div class="carousel-controls" aria-label="项目轮播控制">
-            <button class="carousel-btn" type="button" data-carousel-prev aria-label="上一组项目">‹</button>
-            <button class="carousel-btn" type="button" data-carousel-toggle aria-label="暂停项目自动播放" aria-pressed="false" title="暂停自动播放"><span class="carousel-play-state" aria-hidden="true"></span></button>
-            <button class="carousel-btn" type="button" data-carousel-next aria-label="下一组项目">›</button>
-          </div>
-        </div>
-
-        <div class="project-grid project-carousel" tabindex="0" aria-label="项目横向轮播">
-          <article class="project-card reveal project-card-featured" data-hover="Campus LULC · accuracy validation">
-            <img class="project-image project-image-contain" src="assets/lulc-classification-comparison.png" alt="华东师大闵行校区 LULC 原始分类、FinalV3 分类与修正像元对比">
-            <div>
-              <p class="project-index">01</p>
-              <h3>LULC 校园土地覆盖分类与精度验证</h3>
-              <p>以华东师大闵行校区 10 m 四波段影像为对象，结合最大似然分类与 Python 对象级后处理；FinalV3 在 35 个有效评价样点上的 OA 为 51.43%。</p>
-            </div>
-            <div class="tag-list compact">
-              <span>Python</span>
-              <span>ENVI</span>
-              <span>Rasterio</span>
-              <span>遥感</span>
-              <span>GIS</span>
-              <span>精度验证</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-small btn-primary magnetic" href="project-lulc.html" aria-label="查看 LULC 校园土地覆盖分类与精度验证项目详情">查看详情</a>
-              <a class="btn btn-small btn-ghost magnetic" href="project-lulc.html#results" aria-label="查看 LULC 分类与精度成果">查看成果</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal project-card-featured" data-hover="RS-VLM dataset intelligence">
-            <img class="project-image project-image-contain" src="assets/geochef-home.png" alt="GeoChef 遥感视觉语言数据集平台真实运行界面">
-            <div>
-              <p class="project-index">02</p>
-              <h3>GeoChef</h3>
-              <p>面向遥感视觉语言数据集的检索分析平台，整合精准筛选、数据集对比、泄露检测、统计分析与 MCP Skill 工作流。</p>
-            </div>
-            <div class="tag-list compact">
-              <span>Python</span>
-              <span>Streamlit</span>
-              <span>MCP Skill</span>
-              <span>RS-VLM</span>
-              <span>数据泄露检测</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-small btn-primary magnetic" href="project-geochef.html" aria-label="查看 GeoChef 项目详情">查看详情</a>
-              <a class="btn btn-small btn-ghost magnetic" href="https://github.com/HUASHANGLIUSU/GeoChef-streamlitapp-v2.1" target="_blank" rel="noopener noreferrer" aria-label="打开 GeoChef-streamlitapp-v2.1 GitHub 仓库">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal project-card-featured" data-hover="Map exploration · event-driven adventure">
-            <img class="project-image project-image-contain" src="assets/map-adventure-map.png" alt="地图冒险游戏 Godot 版本真实地图探索界面">
-            <div>
-              <p class="project-index">03</p>
-              <h3>地图冒险游戏</h3>
-              <p>从 C++ 原型、Qt Widgets 界面持续演进至 Godot 版本，围绕战争迷雾、路线选择、事件、战斗与收藏构建完整冒险循环。</p>
-            </div>
-            <div class="tag-list compact">
-              <span>Godot</span>
-              <span>GDScript</span>
-              <span>C++ / Qt</span>
-              <span>地图探索</span>
-              <span>事件与战斗</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-small btn-primary magnetic" href="project-map-adventure.html" aria-label="查看地图冒险游戏详情">查看详情</a>
-              <a class="btn btn-small btn-ghost magnetic is-disabled" href="project-map-adventure.html" aria-label="地图冒险游戏仓库暂未公开">项目页</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal project-card-empty" data-hover="Content reserved">
-            <img class="project-image" src="assets/project-placeholder.svg" alt="无人机智能任务规划系统项目图片占位">
-            <div>
-              <p class="project-index">04</p>
-              <h3>无人机智能任务规划系统</h3>
-              <p>项目简介待补充。</p>
-            </div>
-            <div class="tag-list compact">
-              <span>Python</span>
-              <span>路径规划</span>
-              <span>仿真</span>
-              <span>人工智能</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-small btn-primary" href="project-uav.html" aria-label="查看无人机智能任务规划系统详情">查看详情</a>
-              <a class="btn btn-small btn-ghost is-disabled" href="project-uav.html" aria-label="无人机智能任务规划系统 GitHub 暂未公开">待补充</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal project-card-empty" data-hover="Content reserved">
-            <img class="project-image" src="assets/project-placeholder.svg" alt="遥感图像智能解译项目图片占位">
-            <div>
-              <p class="project-index">05</p>
-              <h3>遥感图像智能解译</h3>
-              <p>项目简介待补充。</p>
-            </div>
-            <div class="tag-list compact">
-              <span>Python</span>
-              <span>遥感</span>
-              <span>计算机视觉</span>
-              <span>深度学习</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-small btn-primary" href="project-rs-interpretation.html" aria-label="查看遥感图像智能解译详情">查看详情</a>
-              <a class="btn btn-small btn-ghost is-disabled" href="project-rs-interpretation.html" aria-label="遥感图像智能解译 GitHub 暂未公开">待补充</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal project-card-empty" data-hover="Content reserved">
-            <img class="project-image" src="assets/project-placeholder.svg" alt="卡牌跳棋游戏项目图片占位">
-            <div>
-              <p class="project-index">06</p>
-              <h3>卡牌跳棋游戏</h3>
-              <p>项目简介待补充。</p>
-            </div>
-            <div class="tag-list compact">
-              <span>Godot</span>
-              <span>GDScript</span>
-              <span>游戏设计</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-small btn-primary" href="project-card-checkers.html" aria-label="查看卡牌跳棋游戏详情">查看详情</a>
-              <a class="btn btn-small btn-ghost is-disabled" href="project-card-checkers.html" aria-label="卡牌跳棋游戏 GitHub 暂未公开">待补充</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Experience</p>
-          <h2 id="experience-title">交流经历</h2>
-        </div>
-
-        <article class="experience-card reveal">
-          <div class="experience-date">
-            <span>2026.07.19</span>
-            <span>2026.08.01</span>
-          </div>
-          <div class="experience-content">
-            <p class="experience-label">暑期交流 · 香港大学</p>
-            <h3>香港大学“全球科技菁英”访学项目</h3>
-            <p>参加华东师范大学与香港大学合作的暑期访学交流项目，围绕科技素养、学术视野与跨校交流展开学习。</p>
-            <a class="experience-link" href="http://www.jiaoliu.ecnu.edu.cn/7a/13/c11184a752147/page.htm" target="_blank" rel="noopener noreferrer">查看项目通知</a>
+        <a href="https://github.com/HUASHANGLIUSU"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21v-4c-3 1-4 0-5-2m11 6v-3.3c0-1-.3-1.7-.9-2.1 3.4-.5 6.4-2.2 6.4-6.3a5 5 0 0 0-1.6-3.6 6 6 0 0 0-.2-3.4S17 2 15 3.6a12.6 12.6 0 0 0-6 0C7 2 5.3 2.3 5.3 2.3a6 6 0 0 0-.2 3.4 5 5 0 0 0-1.6 3.6c0 4.1 3 5.8 6.4 6.3-.6.4-.9 1.1-.9 2.1"/></svg>GitHub</a>
+      </address>
+    </aside>
+    <div class="content">
+      <section id="about">
+        <h2>个人简介</h2>
+        <p>我是郭书良，也用网名「千禧年」。我在华东师范大学空间人工智能学院读本科，研究兴趣包括<strong>无人机具身智能</strong>和<strong>遥感视觉语言模型</strong>。</p>
+        <p id="skills">如果无人机绕过障碍物后找不到刚才的目标，是因为没看清标记、没记住位置，还是飞行时偏离了路线？我正在通过 <a href="#dronecontract">DroneContract</a> 研究如何区分这些失败原因。</p>
+      </section>
+      <section id="projects">
+        <h2>研究与项目</h2>
+        <article class="project" id="dronecontract">
+          <div class="figure"><img src="assets/dronecontract.svg" alt="无人机绕过立柱并穿过圆环的示意图" width="352" height="220"></div>
+          <div>
+            <h3>DroneContract · 无人机具身智能评测 <small>在研</small></h3>
+            <p>将飞行指令、障碍物布局、光照和资源限制等任务条件写成 <strong>69 个参数化词条</strong>，再将词条组合成 <strong>100 个难度递进的关卡</strong>，研究任务条件如何影响无人机智能体的表现。</p>
+            <details><summary>任务设计示例</summary><p>以绕柱后寻找标记为例。保持路线和标记位置不变，先调低光照，再单独限制悬停观察的次数，最后叠加两项限制。比较这几种条件下的表现，可以研究两项限制是否会相互影响。</p></details>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section class="section" id="awards" aria-labelledby="awards-title">
-      <div class="container">
-        <div class="section-heading centered reveal">
-          <p class="eyebrow">Awards</p>
-          <h2 id="awards-title">获奖经历</h2>
-        </div>
-
-        <div class="awards-list">
-          <article class="award-card reveal">
-            <div class="award-badge">国家级三等奖</div>
-            <div>
-              <h3>【国家A类赛事】2026睿抗机器人开发者大赛</h3>
-              <p>飞行具身协同赛题 · 全国总决赛</p>
-            </div>
-          </article>
-
-          <article class="award-card reveal">
-            <div class="award-badge">国家级三等奖</div>
-            <div>
-              <h3>【省部级B类竞赛】2026“认证杯”数学建模网络挑战赛</h3>
-              <p>数学建模竞赛 · 网络挑战赛</p>
-            </div>
-          </article>
-
-          <article class="award-card reveal">
-            <div class="award-badge">省部级二等奖</div>
-            <div>
-              <h3>【国家级A类竞赛】中国高校智能机器人创意大赛</h3>
-              <p>具身智能挑战赛（专项赛）· 空中具身智能组</p>
-            </div>
-          </article>
-
-          <article class="award-card reveal">
-            <div class="award-badge">校级三等奖</div>
-            <div>
-              <h3>华东师范大学第三届全民数字素养与人工智能创新应用大赛</h3>
-              <p>决赛第六名 · 关联项目：
-                <a href="https://github.com/HUASHANGLIUSU/GeoChef-streamlitapp-v2.1" target="_blank" rel="noopener noreferrer">GeoChef-streamlitapp-v2.1</a>
-                /
-                <a href="https://github.com/HUASHANGLIUSU/geochef-skill" target="_blank" rel="noopener noreferrer">geochef-skill</a>
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-layout">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">联系方式</h2>
-          <p class="contact-lead">欢迎围绕空间智能、遥感算法、GIS 工程和轻量化游戏开发进行交流。</p>
-        </div>
-
-        <div class="contact-card reveal">
-          <ul class="contact-list">
-            <li>
-              <span>邮箱</span>
-              <a id="email-link" href="mailto:10251510463@stu.ecnu.edu.cn">10251510463@stu.ecnu.edu.cn</a>
-            </li>
-            <li>
-              <span>GitHub</span>
-              <a href="https://github.com/HUASHANGLIUSU" target="_blank" rel="noopener noreferrer">github.com/HUASHANGLIUSU</a>
-            </li>
-            <li>
-              <span>个人主页</span>
-              <a href="https://HUASHANGLIUSU.github.io/" target="_blank" rel="noopener noreferrer">HUASHANGLIUSU.github.io</a>
-            </li>
-          </ul>
-          <button class="btn btn-primary copy-email" type="button" data-email="10251510463@stu.ecnu.edu.cn">复制邮箱</button>
-          <p class="copy-status" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> 郭书良（千禧年）. All rights reserved.</p>
-      <button class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+        <article class="project" id="geochef">
+          <div class="figure"><img src="assets/geochef-filter.png" alt="GeoChef 数据集检索界面" width="352" height="220"></div>
+          <div>
+            <h3><a href="project-geochef.html">GeoChef · 遥感视觉语言数据集检索与分析</a></h3>
+            <p>按任务、模态和年份筛选数据集，并排比较最多四个数据集。通过追溯数据来源，检查训练集和测试集之间是否存在数据泄漏风险。</p>
+            <div class="links"><a href="project-geochef.html">项目详情</a> <a href="https://github.com/HUASHANGLIUSU/GeoChef-streamlitapp-v2.1">应用源码</a> <a href="https://github.com/HUASHANGLIUSU/geochef-skill">工具源码</a></div>
+          </div>
+        </article>
+        <article class="project" id="lulc">
+          <div class="figure"><img loading="lazy" src="assets/lulc-classification-comparison.png" alt="闵行校区土地覆盖分类结果与修正像元对比" width="352" height="220"></div>
+          <div>
+            <h3><a href="project-lulc.html">校园土地覆盖分类与精度验证</a></h3>
+            <p>利用 10 米分辨率的四波段影像绘制华东师大闵行校区土地覆盖图。在同一组 35 个实地样点上，分类结果的总体精度为 51.43%，SinoLC-1 为 31.43%。</p>
+            <div class="links"><a href="project-lulc.html">项目详情</a> <a href="project-lulc.html#results">分类结果</a></div>
+          </div>
+        </article>
+        <article class="project" id="map-adventure">
+          <div class="figure"><img loading="lazy" src="assets/map-adventure-map.png" alt="地图冒险游戏的探索界面" width="352" height="220"></div>
+          <div>
+            <h3><a href="project-map-adventure.html">地图冒险游戏</a></h3>
+            <p>从 C++ 原型到 Qt 桌面版，再用 Godot 重构。玩家只能看到附近的地块，需要在视野和行动资源有限的情况下选择路线、处理事件并返回营地。</p>
+            <div class="links"><a href="project-map-adventure.html">项目详情</a></div>
+          </div>
+        </article>
+      </section>
+      <section id="awards">
+        <h2>竞赛获奖</h2>
+        <ul class="records">
+          <li><div><strong>2026 睿抗机器人开发者大赛</strong><div class="note">飞行具身协同赛题 · 全国总决赛</div></div><span class="prize">国家级三等奖</span></li>
+          <li><div><strong>中国高校智能机器人创意大赛</strong><div class="note">具身智能挑战赛（专项赛）· 空中具身智能组</div></div><span class="prize">省部级二等奖</span></li>
+          <li><div><strong>2026 “认证杯”数学建模网络挑战赛</strong></div><span class="prize">国家级三等奖</span></li>
+          <li><div><strong>华东师范大学第三届全民数字素养与人工智能创新应用大赛</strong><div class="note">决赛第六名 · <a href="#geochef">GeoChef</a></div></div><span class="prize">校级三等奖</span></li>
+        </ul>
+      </section>
+      <section id="experience">
+        <h2>教育与交流</h2>
+        <ul class="records">
+          <li>
+            <div><strong>华东师范大学</strong><div class="note">空间人工智能学院 · 本科</div></div>
+            <span class="date"><time datetime="2025">2025 年</time>至今</span>
+          </li>
+          <li>
+            <div><strong>香港大学</strong><div class="note">第七期“全球科技菁英”暑期访学项目 · <a href="https://www.ecnu.edu.cn/info/1094/72930.htm">项目报道</a></div></div>
+            <span class="date"><time datetime="2026-07-19">2026.07.19</time> – <time datetime="2026-08-01">2026.08.01</time></span>
+          </li>
+        </ul>
+      </section>
     </div>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 郭书良</span>
+    <a href="#home">返回顶部<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 7-7 7 7m-7-6v15"/></svg></a>
   </footer>
-
-    <script src="script.js?v=20260813-1"></script>
 </body>
 </html>
