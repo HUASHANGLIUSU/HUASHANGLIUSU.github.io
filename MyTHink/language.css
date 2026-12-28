@@ -55,7 +55,6 @@ html[lang=en] .samples a {white-space:nowrap;gap:6px}
 html[lang=en] .legend button {gap:4px;letter-spacing:-.015em}
 html[lang=en] .extras span {line-height:1.4}
 html[lang=en] .feedback {line-height:1.45}
-html[lang=en] .download p {line-height:1.55}
 @media (min-width:901px) and (max-width:1180px) {
   html[lang=en] .actions .button {padding-inline:clamp(14px,1.95vw,22px);font-size:clamp(.93rem,1.46vw,1.02rem)}
   html[lang=en] .intro {font-size:clamp(1rem,1.52vw,1.12rem)}

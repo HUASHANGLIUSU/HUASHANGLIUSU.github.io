@@ -4,22 +4,7 @@
 .still-body img{object-fit:contain;width:100%;height:auto;margin:auto;max-height:calc(92dvh - 140px);cursor:zoom-in}
 .still-body img.natural{width:auto;max-height:none;cursor:zoom-out}
 .still-foot{padding:5px 18px;color:var(--quiet);font-size:13px}
-.verify-zip summary{font-size:13px;justify-content:center;padding:11px;gap:6px}
-.verify-zip summary::after{content:"+"}
-.verify-zip[open] summary::after{content:"−"}
-.verify-zip code{display:block;font-size:12px;line-height:1.6;padding:10px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;text-align:left;user-select:text;margin-top:6px}
-.verify-zip a{font-size:14px;color:var(--green);text-decoration:underline}
-.download .quiet{margin-top:0}
-.download .notice{margin-block:15px}
 @media(min-width:1000px){.bar .brand:after{content:"";height:23px;width:1px;background:#c4d6d0;margin-left:15px}}
-@media(max-height:680px){
- .download{padding-top:16px;padding-bottom:10px}
- .download>img{height:60px;width:60px}
- .download h2{font-size:1.4rem;margin-top:2px}
- .download p{font-size:13px}
- .download .notice{margin-block:10px;padding:10px;line-height:1.48}
- .download .install{margin-top:8px}
-}
 
 html {scroll-behavior:auto}
 /* Feature chapters are ordinary flow content. Only the topic index sticks. */

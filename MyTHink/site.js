@@ -329,7 +329,6 @@
     trace();
   });
   expand.addEventListener("click", () => (studio.open ? studio.close() : enlarge(expand)));
-  const download = $("#download");
   copyBtn.addEventListener("click", async () => {
     const node = $("#latex-text"),
       code = node.textContent;
@@ -367,16 +366,12 @@
       outside = false;
     });
   });
-  all("[data-download]").forEach((b) =>
-    b.addEventListener("click", () => {
+  all("[data-open-editor]").forEach((trigger) =>
+    trigger.addEventListener("click", () => {
       menu(false);
-      download.showModal();
+      enlarge(trigger);
     }),
   );
-  $("[data-try]").addEventListener("click", () => {
-    download.close();
-    enlarge(document.activeElement);
-  });
 
   // Sticky navigation and the four product stories
   const topbar = $(".top"),
@@ -585,7 +580,7 @@
     const assets = document.createElement("script");
     assets.src = en ? "assets/samples-en.js" : "assets/samples.js";
     document.head.appendChild(assets);
-    for (const link of all("a[download]:not(#zip)"))
+    for (const link of all(".samples a[download]"))
       link.addEventListener("click", (e) => {
         const path = link.getAttribute("href"),
           bytes = window.MyTHinkSamples?.[path];

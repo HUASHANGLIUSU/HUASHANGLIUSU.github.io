@@ -378,6 +378,8 @@ nav a[aria-current]:after {
   flex-wrap: wrap;
 }
 .platform {
+  line-height: 1.6;
+  text-wrap: balance;
   margin-top: 15px;
   color: #5b716c;
   font-size: 0.84rem;
@@ -1287,59 +1289,6 @@ dialog[open] {
   right: 12px;
   top: 12px;
 }
-.download {
-  width: min(92%, 440px);
-  padding: 32px 36px 23px;
-  text-align: center;
-}
-.download > img {
-  margin-inline: auto;
-}
-.download h2 {
-  margin-top: 11px;
-  font:
-    650 1.72rem / 1.4 "Helvetica Neue",
-    sans-serif;
-  letter-spacing: -0.03em;
-}
-.download p {
-  color: var(--quiet);
-  font-size: 0.94rem;
-  margin-top: 5px;
-}
-.download .button {
-  width: 100%;
-  min-height: 52px;
-}
-.download .notice {
-  display: flex;
-  gap: 11px;
-  color: #445d58;
-  background: #f2f7f4;
-  border-radius: 12px;
-  padding: 14px;
-  margin-block: 22px;
-  font-size: 0.88rem;
-  text-align: left;
-  line-height: 1.75;
-}
-.notice svg {
-  margin-top: 3px;
-  width: 18px;
-  color: var(--green);
-}
-.download .install {
-  font-size: 0.84rem;
-  margin-top: 13px;
-}
-.download .quiet {
-  margin: 9px auto 0;
-  font-size: 0.91rem;
-  gap: 4px;
-}
-.download .quiet svg {
-  width: 16px;
-}
 .studio {
   width: min(94%, 800px);
 }
@@ -1895,9 +1844,6 @@ dialog[open] {
   }
   :where(.feature-panel h3, .lesson h2, .faq h2, .closing h2) {
     font-size: 1.94rem;
-  }
-  .download {
-    padding-inline: 20px;
   }
   .legend button {
     flex-direction: column;
